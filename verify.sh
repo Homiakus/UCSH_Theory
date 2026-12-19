@@ -5,6 +5,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 python3 verify_ucsh_theory.py
 python3 verify_curvature.py
+OPENBLAS_NUM_THREADS=1 python3 verify_dynamic.py
 python3 verify_ucsh_z3_proofs.py
 lean --version
 lean -o "$tmp/UCSHTheoryProofs.olean" UCSHTheoryProofs.lean
@@ -15,3 +16,19 @@ lean -o "$tmp/UCSHTheoryProofs.olean" UCSHTheoryProofs.lean
 LEAN_PATH="$tmp" lean "$tmp/Check.lean" > "$tmp/axioms"
 cat "$tmp/axioms"
 if grep -q 'sorryAx' "$tmp/axioms"; then exit 1; fi
+
+# Optional second stage. Use a prepared Mathlib path or Lake's environment.
+if [ "${1:-}" = "--mathlib" ]; then
+    if [ -z "${UCSH_MATHLIB_PATH:-}" ]; then
+        UCSH_MATHLIB_PATH=$(lake env printenv LEAN_PATH)
+    fi
+    export LEAN_PATH="$tmp:$UCSH_MATHLIB_PATH"
+    lean -o "$tmp/UCSHOperators.olean" UCSHOperators.lean
+    {
+        echo 'import UCSHOperators'
+        awk '/^theorem / {print "#print axioms UCSHOperators." $2}' UCSHOperators.lean
+    } > "$tmp/OperatorsCheck.lean"
+    lean "$tmp/OperatorsCheck.lean" > "$tmp/operator_axioms"
+    cat "$tmp/operator_axioms"
+    if grep -q 'sorryAx' "$tmp/operator_axioms"; then exit 1; fi
+fi

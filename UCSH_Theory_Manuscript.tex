@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.1: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.2: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -316,6 +316,143 @@ identity. Static product variations miss time-dependent metric modes.
 No Lorentzian field equations, measured Newton constant, or radiative
 protection follow from this calculation.
 
+\section{Moving slices: a test of the operator choice}
+Let $g=dt^2+a(t)^2h$ on $S^1\times\Sigma$ with $a>0$ smooth periodic
+and $h$ fixed. Write $H=a'/a$ and $R_h$ for the scalar curvature of $h$.
+This is a Riemannian calculation. The unitary change of density
+$\psi\mapsto a^{3/2}\psi$ removes the spin connection term $3H/2$
+from the time derivative in a parallel frame \cite{rw}. In the new
+measure put $X=-i\sigma_3\partial_t$, $Y=\sigma_1 a^{-1}D_h$.
+The two static prescriptions now separate:
+\begin{align*}
+ L_s&=\tfrac12[(X+iY)^*(X+iY)+(X+iY)(X+iY)^*]
+       =-\partial_t^2+a^{-2}D_h^2,\\
+ L_g&=(X+Y)^2=L_s+\sigma_2(a^{-1})'D_h .
+\end{align*}
+Here the first line denotes the closed form from the smooth core.
+Indeed its form norm is equivalent to the first Sobolev norm by
+positivity and boundedness of $a$ and ellipticity of $D_h$.
+Both second-order expressions have the same elliptic principal symbol
+and their nonnegative realizations on the closed manifold have domain
+$H^2$. The second is the geometric spin square. For a spatial
+eigenvalue $\lambda$ its time operators have partner potentials
+$\lambda^2/a^2\pm\lambda(a^{-1})'$. Discarding the last term is a
+change of operator even though both definitions agree for constant $a$.
+
+\begin{prop}
+In the normalization of Section 6,
+\[
+ A_2(L_s)-A_2(L_g)=-\frac{3}{16\pi^2}\int H^2\,dV_g .
+\]
+In particular equality on this class requires constant $a$.
+\end{prop}
+\begin{proof}
+Undo the density change for $L_s$. Use the pullback of the spatial
+spin connection with trivial temporal component. Its connection
+Laplacian is $-\partial_t^2-3H\partial_t+a^{-2}\nabla_h^*\nabla_h$.
+Differentiating $a^{3/2}$ twice leaves the potential
+\[
+ V_s=\frac{R_h}{4a^2}-\frac32H'-\frac94H^2 .
+\]
+Use $R_g=R_h/a^2-6H'-12H^2$. The heat coefficient per component
+$R_g/6-V_s$ equals $-R_h/(12a^2)+H'/2+H^2/4$.
+The geometric value $-R_g/12$ equals
+$-R_h/(12a^2)+H'/2+H^2$. Their difference is $-3H^2/4$.
+Multiply by $4/(4\pi)^2$ and integrate. Positivity of the measure
+proves the equality criterion.
+\end{proof}
+
+For unit round $h$ and period $2\pi$, let brackets denote time averages.
+Since $\int H' dV_g=-3\int H^2 dV_g$, the limits of
+$s\tau(f(sL))$ are respectively
+\[
+ -\tfrac\pi4\langle a\rangle-\tfrac{5\pi}8\langle a(a')^2\rangle,
+ \qquad
+ -\tfrac\pi4\langle a\rangle-\tfrac\pi4\langle a(a')^2\rangle .
+\]
+For $1/a=1+0.35\cos t$, direct Fourier projection at $s=0.01$
+gives $-1.03332$ and $-0.91676$ against limits $-1.03426$ and
+$-0.91676$. The code projects the square of $1/a$ directly.
+Increasing the time cutoff and the number of spatial levels tests
+truncation sensitivity. This is not an interval error certificate.
+
+\paragraph{Choice and covariance.}
+To recover the geometric coefficient we explicitly select $L_g$
+for the next section. Equivalently one must restore $\{X,Y\}$ in this
+frame. This choice is additional input to UCSH. The discrepancy
+compares two operators on one metric, not two foliations of that metric.
+On a closed Riemannian spin manifold a spin-preserving diffeomorphism
+with the pulled-back metric intertwines the geometric Dirac operators
+by the induced unitary on spinors. Functional calculus then preserves
+their heat traces. This covers coordinate changes. It does not prove
+independence of a change of Lorentzian normal at fixed background.
+
+\section{Fourth coefficient, internal masses and metric variation}
+Now take the geometric Dirac square on any closed Riemannian spin
+four-manifold, with the same normalized amplification. Write
+$H_g=A_0/s^2+A_2/s+A_4+O(s)$. With full tensor contractions,
+\[
+ A_4=\frac{1}{360(4\pi)^2}\int
+ (5R^2-8|\mathrm{Ric}|^2-7|\mathrm{Riem}|^2)\,dV .
+\]
+Indeed the integrated Laplace-type formula \cite{heat} has terms
+$60RE+180E^2+30\Omega_{ij}\Omega^{ij}$ in addition to
+$(5R^2-2|\mathrm{Ric}|^2+2|\mathrm{Riem}|^2)I$.
+Here $E=-RI/4$ and Clifford contraction gives
+$\Tr(\Omega_{ij}\Omega^{ij})=-|\mathrm{Riem}|^2/2$.
+Divergences integrate to zero. The filter preserves the constant term.
+For the unit four-sphere the three invariants are $144,36,24$ and
+$\mathrm{Vol}=8\pi^2/3$, giving $A_4=11/90$. The numerical check
+uses both signs of the sphere Dirac spectrum \cite{sphere}.
+For the warped round product the Weyl tensor vanishes by conformal
+flatness and the Euler characteristic is zero. The integrand is
+$11$ times the Euler polynomial $|\mathrm{Riem}|^2-4|\mathrm{Ric}|^2+R^2$
+minus $18$ times the squared Weyl norm, hence $A_4(L_g)=0$ there.
+This formula is not asserted for $L_s$.
+
+\paragraph{An exact subtraction prescription.}
+Let $M=M^*$ be a constant $r$-by-$r$ matrix acting on an independent
+finite factor with ordinary trace. The Dirac operator
+$D_g\otimes I+\gamma_5\otimes M$ squares to
+$P=L_g\otimes I+I\otimes M^2$ by chirality. Write
+$Z(s)=\Tr e^{-sM^2}$ and $T=1+(s/2)\partial_s$. Then
+\begin{align*}
+ S_{\rm raw}&=T[H_g Z],\\
+ S_{\rm rel}&=T[(H_g-A_0/s^2) Z]
+ = S_{\rm raw}+\frac{A_0}{2s}\Tr(M^2 e^{-sM^2}),\\
+ S_{\rm rel}&=\frac{r A_2}{2s}+r A_4-A_2\Tr M^2+O(s).
+\end{align*}
+The exact identity uses $Z'=-\Tr(M^2e^{-sM^2})$.
+The expansion follows by multiplying before applying $T$.
+Thus the pure flat volume contribution of constant masses can be
+removed by an explicit metric-dependent counterterm. Varying it is
+essential. Its value is prescribed, not protected by a symmetry.
+Another finite volume counterterm is still possible. Space-dependent
+masses generate extra derivatives, so this proof does not cover them.
+
+\paragraph{Unrestricted variation of the leading geometric term.}
+For inverse metric variation $h^{ij}=\delta g^{ij}$, use
+$\delta dV=-g_{ij}h^{ij}dV/2$ and
+$\delta R=R_{ij}h^{ij}+\nabla_k V^k$ by the Palatini identity.
+On a closed manifold the divergence integrates to zero. With
+$G_{ij}=R_{ij}-Rg_{ij}/2$ we obtain
+\[
+ \delta S_{\rm rel}^{(-1)}=-\frac{r}{96\pi^2 s}
+ \int G_{ij}h^{ij}\,dV .
+\]
+This varies the coefficient functional on all metrics before any
+warped ansatz. Adding the chosen term $2C\Lambda\int dV$ and matter
+variation $\delta S_m=\tfrac12\int T_{ij}h^{ij}dV$ with
+$C=r/(96\pi^2s)$ gives
+$G_{ij}+\Lambda g_{ij}=T_{ij}/(2C)$ by arbitrary variations.
+The contracted Bianchi identity requires $\nabla^iT_{ij}=0$.
+Here $G_N=1/(16\pi C)=6\pi s/r$ in this normalization.
+Keeping the uncorrected mass contribution instead would shift
+$\Lambda$ by $-3\Tr(M^2)/r$ at this order. These are Euclidean
+leading-order equations with the stated matter convention. They do
+not include the variation of higher coefficients or supply a
+Lorentzian continuation.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -332,5 +469,10 @@ spherical fusion categories,
 the Spectral Action, \href{https://arxiv.org/abs/0812.0165}{arXiv:0812.0165}.
 \bibitem{heat} D. V. Vassilevich, Heat kernel expansion: user's manual,
 \href{https://arxiv.org/abs/hep-th/0306138}{arXiv:hep-th/0306138}.
+\bibitem{rw} A. H. Chamseddine and A. Connes, Spectral Action for
+Robertson--Walker metrics, \href{https://arxiv.org/abs/1105.4637}{arXiv:1105.4637}.
+\bibitem{sphere} R. Camporesi and A. Higuchi, On the eigenfunctions of the Dirac
+operator on spheres and real hyperbolic spaces,
+\href{https://arxiv.org/abs/gr-qc/9505009}{arXiv:gr-qc/9505009}.
 \end{thebibliography}
 \end{document}

@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.1. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.2. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -100,5 +100,21 @@ theorem shift_obstruction (a v : Int) (hv : v ≠ 0) :
     twiceFiltered 1 (a-v) ≠ twiceFiltered 1 a := by
   rw [shifted_coefficient]
   omega
+
+-- Coefficients in units of 1/4 per spin component. The variables
+-- denote already evaluated terms, not derivatives or integrals.
+theorem moving_difference (base deriv hsq : Int) :
+    (base + 2*deriv + hsq) - (base + 2*deriv + 4*hsq) = -3*hsq := by
+  omega
+
+theorem equal_coefficients_require_static (base deriv hsq : Int)
+    (h : base + 2*deriv + hsq = base + 2*deriv + 4*hsq) :
+    hsq = 0 := by omega
+
+-- Three times the decomposition in the Euler and Weyl invariants.
+theorem fourth_decomposition (scalarSq ricSq riemSq : Int) :
+    3*(5*scalarSq - 8*ricSq - 7*riemSq) =
+    33*(riemSq - 4*ricSq + scalarSq) -
+    18*(3*riemSq - 6*ricSq + scalarSq) := by omega
 
 end UCSHTheory

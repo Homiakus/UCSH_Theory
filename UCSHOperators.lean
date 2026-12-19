@@ -1,0 +1,53 @@
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic.Abel
+
+/- The ring models algebraic operators preserving a common core.
+   These identities do not construct closures or prove self-adjointness. -/
+namespace UCSHOperators
+
+variable {A : Type*} [Ring A]
+
+theorem geometric_square (x y : A) :
+    (x+y)*(x+y) = (x*x+y*y) + (x*y+y*x) := by
+  simp only [add_mul, mul_add]
+  abel
+
+theorem squares_agree_iff (x y : A) :
+    (x+y)*(x+y) = x*x+y*y ↔ x*y+y*x = 0 := by
+  rw [geometric_square]
+  constructor
+  · intro h
+    exact add_left_cancel (h.trans (add_zero _).symm)
+  · intro h
+    rw [h, add_zero]
+
+-- z models iY. The two products can have nonzero commutators.
+theorem symmetric_square (x z : A) :
+    (x-z)*(x+z)+(x+z)*(x-z) = (x*x-z*z)+(x*x-z*z) := by
+  simp only [add_mul, mul_add, sub_mul, mul_sub]
+  abel
+
+theorem skew_square (i y : A) (hi : i*i = -1) (hc : y*i = i*y) :
+    (i*y)*(i*y) = -(y*y) := by
+  rw [← mul_assoc, mul_assoc i y i, hc, ← mul_assoc i i y, hi]
+  simp
+
+theorem krein_average (i x y : A) (hi : i*i = -1) (hc : y*i = i*y) :
+    (x-i*y)*(x+i*y)+(x+i*y)*(x-i*y) = (x*x+y*y)+(x*x+y*y) := by
+  rw [symmetric_square, skew_square i y hi hc, sub_neg_eq_add]
+
+-- A constant internal operator commuting with both external factors.
+theorem internal_mass (d chir m : A)
+    (hg : chir*chir = 1) (hd : d*chir = -(chir*d))
+    (hm : m*d = d*m) (hmc : m*chir = chir*m) :
+    (d+chir*m)*(d+chir*m) = d*d+m*m := by
+  have sq : (chir*m)*(chir*m) = m*m := by
+    rw [← mul_assoc, mul_assoc chir m chir, hmc, ← mul_assoc chir chir m,
+        hg, one_mul]
+  have anti : d*(chir*m)+(chir*m)*d = 0 := by
+    rw [← mul_assoc d, hd, neg_mul, mul_assoc chir m d, hm,
+        ← mul_assoc chir d m]
+    abel
+  rw [geometric_square, sq, anti, add_zero]
+
+end UCSHOperators

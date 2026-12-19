@@ -1,32 +1,84 @@
-# UCSH 4.1 — A semifinite Wick–Krein model
+# UCSH 4.2 · Spectral geometry on moving slices
 
-[Manuscript (PDF)](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Аудит и открытые задачи](docs/AUDIT_RU.md)
+**When does a positive Wick–Krein square reproduce the gravitational term of a spin Dirac operator?** On the closed warped products studied here, the integrated second heat coefficients agree exactly when the scale factor is constant.
 
-The paper constructs a periodic Fourier model in a type II∞ factor. It proves a trace growth law and computes the change in the leading spectral moment caused by a sharp cutoff. Its connection to GFT, gravitational dynamics and matter is an open research problem.
+[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/DYNAMICS_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
-## Curved product benchmark
+UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-Section 6 extends the doubled operator to a static circle times a closed spin three-manifold. For a round spatial sphere the direct spectrum and the local heat coefficient give the same leading filtered trace, −πab/(4s). A mass shift restores a volume term of order m²/s. See [calculations and limitations in Russian](docs/CURVATURE_RU.md).
+## What changed in 4.2
 
-## Reproduce the checks
+For a Riemannian metric $g=dt^2+a(t)^2h$ on a circle times a closed spin three-manifold, put $H=a'/a$. The symmetrized square $L_s$ loses a derivative term retained by the geometric square $L_g$. With rank-four spinors and the trace normalization of the paper,
 
-Run from the repository root with Python 3.10+, Z3 (CLI or shared library), Lean 4 and a TeX distribution.
+$$
+A_2(L_s)-A_2(L_g)=-\frac{3}{16\pi^2}\int H^2\,dV_g.
+$$
 
-```sh
+The geometric branch must therefore be chosen explicitly to obtain the usual scalar curvature coefficient on moving slices. Sections 7–8 give the calculation, a mode test and the leading metric variation.
+
+| Question | Result | Scope |
+|---|---|---|
+| Does the filter remove the leading volume term? | Yes, for the smooth heat expansion | A sharp window can restore it |
+| Does curvature survive? | The geometric branch gives $-\int R\,dV/(96\pi^2s)$ for one copy | Closed Riemannian spin four-manifolds |
+| What happens at fourth heat order? | The geometric coefficient is $11/90$ on the unit four-sphere and zero on the warped round cylinder with periodic time | Integrated coefficient; neither value is universal |
+| What happens to masses? | A prescribed volume subtraction removes the flat contribution exactly | Constant finite Hermitian matrix; no dynamical protection |
+| Which field equations follow? | Leading Euclidean Einstein equation with an explicitly chosen matter convention | Higher orders and Lorentzian dynamics remain open |
+
+### Numerical benchmark
+
+For $a(t)=1/(1+0.35\cos t)$, period $2\pi$ and a round unit three-sphere, the observable is $s\,\tau(f(sL))$. Fourier projection includes the derivative term only for the geometric operator.
+
+| s | Symmetrized | Geometric |
+|---:|---:|---:|
+| 0.08 | −1.026886 | −0.916693 |
+| 0.04 | −1.030538 | −0.916743 |
+| 0.02 | −1.032388 | −0.916755 |
+| 0.01 | −1.033320 | −0.916759 |
+| Analytic limit, evaluated by quadrature | −1.034256 | −0.916760 |
+
+## Reproduce
+
+Use Python 3.10+, Z3 on PATH or a discoverable shared library, and Lean 4.10.0. The project pins the compiler in [lean-toolchain](lean-toolchain). Run from the repository root.
+
+~~~sh
+python3 -m pip install -r requirements.txt
 sh verify.sh
-latexmk -pdf -halt-on-error UCSH_Theory_Manuscript.tex
-```
+~~~
 
-| File | Scope |
-|---|---|
-| [Python](verify_ucsh_theory.py) | Seven numerical and algebraic regressions, including 625 Fourier blocks |
-| [Curvature](verify_curvature.py) | Three direct mode tests for curvature, scale mixtures and mass sensitivity |
-| [SMT](verify_ucsh_z3_proofs.py) | Eight unsatisfiable queries and three expected satisfiable counterexample cases |
-| [Lean](UCSHTheoryProofs.lean) | 11 lemmas compiled and re-imported with Lean 4.10.0. The four new lemmas concern integer coefficient arithmetic only |
-| [Paper](UCSH_Theory_Manuscript.tex) | Analytic arguments requiring independent review |
+For the additional noncommutative algebra proofs, prepare Mathlib v4.10.0 with Lake and run the full suite.
 
-The cosmological input N = 981/16, the unification scales and the electromagnetic threshold shift are assumptions. No calculated halo radius, relic abundance, unique generation count or two-loop prediction is claimed.
+~~~sh
+lake update
+lake exe cache get Mathlib/Algebra/Ring/Basic.lean Mathlib/Tactic/Abel.lean
+sh verify.sh --mathlib
+~~~
 
-## History
+If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the six Mathlib lemmas.
 
-[Version 3 snapshot](https://github.com/Homiakus/UCSH_Theory/tree/c8bb6b9e76c2ec40820b4ac21545b743dd9de4a8) preserves the full previous paper and experiments. The two monographs in docs/monographs are historical proposals. The audit records which claims are withdrawn. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
+Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manuscript.tex**.
+
+## Verification record
+
+| Module | Checked in 4.2 | What the check covers |
+|---|---:|---|
+| [Lean core](UCSHTheoryProofs.lean) | 14 lemmas | Split maps, charge sums and integer coefficient arithmetic |
+| [Lean + Mathlib](UCSHOperators.lean) | 6 lemmas | Noncommuting products, square comparison, chirality and mass |
+| [Z3](verify_ucsh_z3_proofs.py) | 11 queries | 8 UNSAT and 3 expected SAT witnesses |
+| [Flat model](verify_ucsh_theory.py) | 7 tests | 625 matrix blocks, moments and conditional estimates |
+| [Static product](verify_curvature.py) | 3 tests | Two spin structures, filters and mass sensitivity |
+| [Moving product](verify_dynamic.py) | 3 tests | Time-dependent spectrum, four-sphere and internal matrix |
+
+The Lean modules imported successfully without sorryAx. They do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
+
+## Reading order and open questions
+
+1. Sections 1–2 construct the flat witness and compute its heat trace.
+2. Sections 3–5 distinguish algebraic consequences from possible physical interpretations. The inflation parameter, unification scales and electromagnetic shift are inputs.
+3. [Section 6 in Russian](docs/CURVATURE_RU.md) explains the static control experiment.
+4. [Sections 7–8 in Russian](docs/DYNAMICS_RU.md) explain the dynamic discrepancy and the subtraction prescription.
+
+Next tests should address general anisotropic slices, spacetime-dependent masses and a Lorentzian variational principle. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
+
+[Version 3 archive](https://github.com/Homiakus/UCSH_Theory/tree/c8bb6b9e76c2ec40820b4ac21545b743dd9de4a8) · [Version 4.1 baseline](https://github.com/Homiakus/UCSH_Theory/tree/1a44f6e027778de8bfe82754ae8f0fb5906ec620) · [License](LICENSE)
+
+The two monographs under docs/monographs preserve historical proposals. See the audit before citing them.
