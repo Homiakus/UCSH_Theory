@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.0: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.1: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -226,6 +226,96 @@ Then $(5/3)a_1+a_2+9.085\simeq137.062$. The intercept, crossing
 scale and shift are inputs. No threshold matching to $G$ or two-loop
 prediction has been established.
 
+\section{Curved test: a static product and a deformation test}
+We adapt the known product calculation of Chamseddine and Connes
+\cite{cc} to our filter and normalized factor trace. The time circle
+is a Euclidean spectral regulator. It is not a causal cosmology.
+Let $M=S^1_b\times\Sigma$ have the product metric, circle length
+$2\pi b$, and a closed Riemannian spin three-manifold $\Sigma$.
+Use the spin Dirac operator $D_\Sigma$ on two-component spinors.
+On the doubled bundle set
+\[
+ A=-i\partial_t,\quad B=\sigma_1\otimes D_\Sigma,\quad
+ \eta=\sigma_3\otimes I,\quad D=\eta A+iB .
+\]
+Choose frequencies $(n+\delta)/b$, $\delta=0$ or $1/2$.
+Use the same tensor amplification by $R$ as in Section 1.
+In the joint eigenbasis of $A,D_\Sigma$ the maximal block argument
+of Section 1 applies verbatim, with spatial eigenvalue $\lambda$
+replacing the momentum matrix. Thus $D^*=\eta D\eta$ and the form
+square $L=A^2+I_2\otimes D_\Sigma^2$ equals the square of the
+Riemannian product Dirac operator $\eta A+B$. Compactness of the
+base and ellipticity give finite spectral multiplicities before
+amplification. Since $t(1)=1$ the heat trace equals the base trace.
+
+\begin{prop}
+Writing $\mathcal R$ for scalar curvature (positive on a sphere),
+the smooth filtered trace on this product satisfies
+\[
+ \tau(f(sL))=-\frac{1}{96\pi^2s}\int_M\mathcal R\,dV+O(1)
+ \qquad(s\downarrow0).
+\]
+\end{prop}
+\begin{proof}
+The Lichnerowicz formula gives $L=\nabla^*\nabla+\mathcal R/4$.
+For $\nabla^*\nabla+V$ the local second heat coefficient inside
+the factor $(4\pi s)^{-2}$ is $\mathcal R I/6-V$ \cite{heat}.
+Taking the rank-four trace gives
+\[
+ H(s)=A_0s^{-2}+A_2s^{-1}+O(1),\quad
+ A_0=\frac{\mathrm{Vol}(M)}{4\pi^2},\quad
+ A_2=-\frac{1}{48\pi^2}\int_M\mathcal R\,dV .
+\]
+Use the differentiable heat expansion on a closed smooth manifold.
+The filter $1+(s/2)\partial_s$ multiplies $s^{-j}$ by $1-j/2$.
+This kills $A_0$ and halves $A_2$.
+\end{proof}
+
+\paragraph{Independent mode calculation.}
+For the round $\Sigma=S^3_a$, $D_\Sigma$ has eigenvalues
+$\pm(k+3/2)/a$ with multiplicity $(k+1)(k+2)$ per sign
+for $k\ge0$ \cite{cc}. Including doubling and both signs gives
+\[
+ H(s)=2\sum_{n\in\mathbb Z} e^{-s(n+\delta)^2/b^2}
+ \sum_{r\in\mathbb Z+1/2}(r^2-1/4)e^{-sr^2/a^2}.
+\]
+The extra $r=\pm1/2$ terms vanish. Put
+$\Theta_\alpha(u)=\sum_{n\in\mathbb Z}e^{-u(n+\alpha)^2}$.
+Poisson summation gives
+$\Theta_\alpha(u)=\sqrt{\pi/u}\sum_{m\in\mathbb Z}
+ e^{2\pi i m\alpha-\pi^2m^2/u}$.
+The second sum is $(-\partial_u-1/4)\Theta_{1/2}(u)$ at $u=s/a^2$.
+Multiplying zero dual modes yields
+\[
+ H(s)=\frac{\pi ba^3}{s^2}-\frac{\pi ba}{2s}+O(e^{-c/s}),
+ \qquad
+ \tau(f(sL))=-\frac{\pi ba}{4s}+O(e^{-c/s}).
+\]
+For any $0<c<\pi^2\min(a^2,b^2)$ the gap absorbs the polynomial
+factors from differentiation, with the remaining Gaussian series
+uniformly summable for small $s$. This agrees with
+$\mathcal R=6/a^2$ and $\mathrm{Vol}=4\pi^3ba^3$ for both spin structures.
+Only the asymptotic coefficients are spin independent here.
+
+\paragraph{Robustness and its limits.}
+For a finite mixture $F(u)=\sum_i w_i f(q_i u)$ with fixed $q_i>0$,
+the same calculation cancels the volume term and multiplies the
+curvature coefficient by $\sum_i w_i/q_i$. For example
+$F=(f(u/2)+2f(2u))/3$ preserves both $F(0)=1$ and that coefficient.
+In contrast a constant shift $L\mapsto L+m^2 I$ multiplies $H$ by
+$e^{-sm^2}$, so the filtered coefficient becomes
+$(A_2-m^2 A_0)/2$. The quartic term still vanishes but a volume
+term proportional to $m^2/s$ survives. In particular, mixtures
+preserving curvature cannot remove this term for arbitrary masses.
+This is a restriction on the proposed cancellation mechanism.
+
+The curvature functional has the Euclidean Einstein--Hilbert form.
+With unit action prefactor and convention $-\int\mathcal R\,dV/(16\pi G_N)$,
+coefficient matching alone gives $G_N=6\pi s$. This is a normalization
+identity. Static product variations miss time-dependent metric modes.
+No Lorentzian field equations, measured Newton constant, or radiative
+protection follow from this calculation.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -238,5 +328,9 @@ a complete quantum field theory.
 \bibitem{tv} State sum models with defects based on
 spherical fusion categories,
 \href{https://arxiv.org/abs/2205.06874}{arXiv:2205.06874}.
+\bibitem{cc} A. H. Chamseddine and A. Connes, The Uncanny Precision of
+the Spectral Action, \href{https://arxiv.org/abs/0812.0165}{arXiv:0812.0165}.
+\bibitem{heat} D. V. Vassilevich, Heat kernel expansion: user's manual,
+\href{https://arxiv.org/abs/hep-th/0306138}{arXiv:hep-th/0306138}.
 \end{thebibliography}
 \end{document}

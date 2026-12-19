@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.0. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.1. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -78,6 +78,27 @@ theorem conditional_expanded_mass_identity (S_sq S_sumC sumC_sq sumCSq : Int)
     (h_parseval : sumCSq = 3 * S_sq) :
     3 * (3 * S_sq + 2 * S_sumC + sumCSq) =
     2 * (9 * S_sq + 6 * S_sumC + sumC_sq) := by
+  omega
+
+-- Integer coefficient numerators after clearing the factor 1/2.
+def twiceFiltered (j a : Int) : Int := 2*a - j*a
+
+theorem volume_cancel (a : Int) : twiceFiltered 2 a = 0 := by
+  unfold twiceFiltered
+  omega
+
+theorem curvature_half (a : Int) : twiceFiltered 1 a = a := by
+  unfold twiceFiltered
+  omega
+
+-- v stands for the mass-squared times the leading heat coefficient.
+theorem shifted_coefficient (a v : Int) :
+    twiceFiltered 1 (a-v) = twiceFiltered 1 a - v := by
+  rw [curvature_half, curvature_half]
+
+theorem shift_obstruction (a v : Int) (hv : v ≠ 0) :
+    twiceFiltered 1 (a-v) ≠ twiceFiltered 1 a := by
+  rw [shifted_coefficient]
   omega
 
 end UCSHTheory
