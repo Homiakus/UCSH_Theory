@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.6: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.7: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. A separate covariant action reproduces the free continuum kernels and passes a conserved-source test but is sensitive to local deformations. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. A separate covariant action reproduces the free continuum kernels and passes a conserved-source test but is sensitive to local deformations. A half-line representation supplies a positive family of free responses. We also derive a non-Abelian cubic vertex and its off-shell contraction. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -998,6 +998,136 @@ large $|x|$. A low-energy Taylor correction alone cannot justify
 extrapolating the deformed kernel there. This is a sensitivity test
 of an exact ansatz, not a calculation of radiative corrections.
 
+\section{A half-line realization and a stable family of free responses}
+All variables in this section are dimensionless, $x=sp_E^2$, $b>0$.
+Use a half-line coordinate $y\ge0$ as an auxiliary localization device,
+in the spirit of the extension method \cite{ext}. For a real scalar
+mode with boundary value $u_0$ take
+\[
+ I_x[u]=\tfrac12\int_0^\infty[(u')^2+(x+b)u^2]\,dy+
+ \tfrac{\eta}{2}u_0^2-Ju_0,\qquad \eta\ge0 .
+\]
+Here $\eta$ is a Robin parameter, unrelated to the spin involution.
+Variation at $x>0$ gives $-u''+(x+b)u=0$,
+$-u'(0)+\eta u_0=J$. The finite-energy solution is
+$u=u_0 e^{-\sqrt{x+b}y}$. The boundary response thus equals
+$G_\eta(x)=1/(\sqrt{x+b}+\eta)$.
+At $\eta=0$, $\sqrt b\,G_0=Q_b$. At $\eta=\sqrt b$, the sum of
+an independent unit massless response and $G_\eta/\sqrt b$ equals
+$D_b$ of Section 12. More explicitly a boundary variable $v$ with
+action $xv^2/2$ and source coupled to $v+\sqrt{\lambda}u_0$
+gives $D_{\eta,\lambda}=1/x+\lambda G_\eta$ with $\lambda>0$.
+This is a local Gaussian realization per free channel. It does not
+identify the auxiliary coordinate with a physical fifth dimension.
+
+\begin{prop}
+Every such $D_{\eta,\lambda}$ has positive continuum density
+and no additional isolated poles on the principal sheet.
+At fixed slope $Q'(0)=-1/(2b)$ for $Q=1/(xD_{\eta,\lambda})$,
+the unique weight is $\lambda=(\sqrt b+\eta)/(2b)$.
+For this weight, $D_{\eta,\lambda}$ has a zero in $(-b,0)$
+exactly when $\eta<\sqrt b$.
+\end{prop}
+\begin{proof}
+For $x>0$ integration by partial fractions gives
+\[
+ G_\eta(x)=\frac2\pi\int_0^\infty
+ \frac{k^2\,dk}{(k^2+\eta^2)(k^2+x+b)}
+ =\int_b^\infty\frac{\sqrt{t-b}\,dt}
+ {\pi(t-b+\eta^2)(x+t)} .
+\]
+The identity extends off the cut, including the coincident denominator
+case by continuity. The principal square root has positive real part
+there. No extra pole is possible. In either open half-plane the
+imaginary part of $D$ has the opposite sign to that of $x$, excluding
+nonreal zeros. For $x>0$ all terms are positive. Expanding
+$Q=(1+\lambda xG_\eta)^{-1}$ fixes the weight.
+On the gap $(-b,0)$, $D$ decreases strictly from
+$-1/b+\lambda/\eta$ (infinite for $\eta=0$) to minus infinity.
+With $r=\eta/\sqrt b$ and $z=\sqrt{1+x/b}$ the gap zero solves
+$(1+r)z^2+2z+r-1=0$, so for $0\le r<1$,
+\[
+ z=\frac{\sqrt{2-r^2}-1}{1+r},\qquad x=b(z^2-1).
+\]
+At equality the limiting zero is at the threshold, not in the gap.
+\end{proof}
+
+Thus $\eta\ge\sqrt b$ preserves the slope and avoids an isolated
+pole of the inverse response in the gap. The pole of $D$ itself
+remains solely at zero for every $\eta\ge0$. At $\eta=\sqrt b$
+the original benchmark is recovered. Unlike the independent additive
+slope of Section 14 this deformation ties the weight to the boundary
+condition and changes the entire momentum dependence.
+Any positive finite superposition of these continuum terms retains
+positivity; fixing the slope requires
+$\sum_i\lambda_i/(\sqrt{b_i}+\eta_i)$ to stay fixed.
+This is a sufficient parametrization, not a proof of closure under
+loop corrections. On the cut the absorptive part is
+$-\Im D(-t+i0)=\lambda\sqrt{t-b}/(t-b+\eta^2)$ for $t>b$.
+It agrees with the continuum mode weight times $\pi$. This verifies
+a free spectral discontinuity, not an interacting optical theorem.
+
+\section{A non-Abelian cubic gauge vertex}
+To exhibit the extra term required by gauge symmetry, take a compact
+Lie algebra with positive invariant inner product and orthonormal
+basis. In flat Euclidean space choose
+\[
+ D_\mu=\partial_\mu+g[A_\mu,\cdot],\qquad
+ F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+g[A_\mu,A_\nu],
+ \qquad S_A=\tfrac14\langle F,Q(-sD^2)F\rangle .
+\]
+Use the adjoint rough Laplacian. It agrees with the Abelian Hodge
+operator in flat space; a covariant Hodge choice in a non-Abelian
+background could change the transverse cubic terms. The action is
+gauge invariant by conjugation and invariance of the pairing.
+Each simple factor of $\mathrm{SU}(3)\times\mathrm{SU}(2)\times
+\mathrm U(1)$ may be treated separately; the Abelian structure
+constants vanish. Matter, mixing and physical coupling values are
+not derived.
+
+Use Fourier convention $\partial\to ip$, incoming momenta summing
+to zero and polarization vectors $a_i$. Write $f_i=p_i\wedge a_i$,
+$(U,V)=U_{\mu\nu}V_{\mu\nu}/2$, $x_i=sp_i^2$, $Q_i=Q(x_i)$.
+After removing the momentum delta function and $ig f^{a_1a_2a_3}$
+(where the superscripts label colors), the coefficient of the three
+distinct external waves is
+\[
+ {\cal V}=\sum_{\rm cyc(i,j,k)}
+ \left[Q_i(f_i,a_j\wedge a_k)
+ -s\,Q^{[1]}(x_j,x_k)(p_k-p_j)\cdot a_i\,(f_j,f_k)\right].
+\]
+Here $Q^{[1]}(u,v)=(Q(u)-Q(v))/(u-v)$ with the derivative at equality.
+The first term pairs the linear and commutator pieces of $F$.
+For the second, the linear variation of $-sD^2$ on a wave $k$ is
+$-isg(p_i+2p_k)\cdot a_i$ times adjoint color action.
+The output momentum is $-p_j$. The divided difference from Section 13,
+the two factors of $i$ from the linear field strengths and the
+antisymmetric color ordering yield the displayed minus sign.
+Exchanging two legs changes the color-stripped sign. With color
+included the vertex is Bose symmetric.
+
+\begin{prop}
+Let $M(p)=Q(sp^2)(p^2I-pp^\top)$. The off-shell contraction is
+\[
+ {\cal V}(p_1,a_2,a_3)=a_2^\top[M(p_2)-M(p_3)]a_3 ,
+\]
+where the first argument denotes replacement of $a_1$ by $p_1$.
+The other contractions follow cyclically.
+\end{prop}
+\begin{proof}
+Then $f_1=0$. Expanding the first terms with $p_1=-p_2-p_3$
+gives the claimed right hand side plus $(Q_2-Q_3)(f_2,f_3)$.
+Only one operator variation remains. Since
+$s(p_3-p_2)\cdot p_1=x_2-x_3$, it cancels the surplus exactly,
+also at coincident virtualities. No equation of motion is needed.
+\end{proof}
+For example take $p_2=e_1,p_3=2e_2,a_2=p_3,a_3=p_2$
+with orthonormal $e_i$. The required contraction vanishes, while
+omitting the variation gives $-4(Q_2-Q_3)$.
+This tree identity holds for the Robin family as well. It does not
+constrain every transverse vertex, determine gravitational vertices,
+or replace quantum Slavnov--Taylor identities.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -1030,5 +1160,8 @@ theories of gravity: the flat space propagator,
 \href{https://arxiv.org/abs/1302.0532}{arXiv:1302.0532}.
 \bibitem{massive} K. Hinterbichler, Theoretical Aspects of Massive Gravity,
 \href{https://arxiv.org/abs/1105.3735}{arXiv:1105.3735}.
+\bibitem{ext} L. Caffarelli and L. Silvestre, An extension problem
+related to the fractional Laplacian,
+\href{https://arxiv.org/abs/math/0608640}{arXiv:math/0608640}.
 \end{thebibliography}
 \end{document}

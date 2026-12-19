@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.6. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.7. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -187,5 +187,9 @@ theorem null_source_nonnegative (d f e : Int) :
   have a := sq (d-f)
   have b := sq e
   omega
+
+-- Threshold sign after clearing the strictly positive denominator.
+theorem gap_sign (massRoot robin : Int) :
+    (massRoot + robin - 2*robin > 0) ↔ robin < massRoot := by omega
 
 end UCSHTheory

@@ -78,4 +78,27 @@ theorem inverse_variation (z inv dz dinv : A)
     dinv = (inv*dz*inv + dinv) - inv*dz*inv := by abel
     _ = -(inv*dz*inv) := by rw [p, zero_sub]
 
+-- The extra curvature contraction cancels without dividing by the
+-- virtuality difference. Thus coincident virtualities are included.
+theorem cubic_ward_cancellation (target q2 q3 x2 x3 dd cross : A)
+    (h : (x2-x3)*dd = q2-q3) :
+    (target + (q2-q3)*cross) - (x2-x3)*dd*cross = target := by
+  rw [h]
+  abel
+
+-- Lie brackets from associative matrices, for the color action.
+def bracket (x y : A) := x*y-y*x
+
+theorem adjoint_jacobi (x y z : A) :
+    bracket x (bracket y z) + bracket y (bracket z x) +
+    bracket z (bracket x y) = 0 := by
+  simp only [bracket, mul_sub, sub_mul, mul_assoc]
+  abel
+
+-- Denominator clearing for the benchmark at eta = sqrt b.
+theorem robin_rationalization (k a : A) (comm : k*a = a*k) :
+    (k-a)*(k+a) = k*k-a*a := by
+  simp only [mul_add, sub_mul, comm]
+  abel
+
 end UCSHOperators

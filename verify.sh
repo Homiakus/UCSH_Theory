@@ -10,6 +10,7 @@ python3 verify_lorentzian.py
 python3 verify_form_factors.py
 python3 verify_obstruction.py
 python3 verify_covariant.py
+python3 verify_extension.py
 python3 verify_ucsh_z3_proofs.py
 lean --version
 lean -o "$tmp/UCSHTheoryProofs.olean" UCSHTheoryProofs.lean
