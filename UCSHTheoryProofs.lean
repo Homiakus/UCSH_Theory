@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.4. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.5. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -157,5 +157,19 @@ theorem majorant_ratio (n : Int) (hn : 80 ≤ n) :
     ac_rfl
   rw [e] at a
   omega
+
+-- Algebra after factoring out the common radial moment and pi/8.
+theorem radial_cancellation (a b : Int) (h : a = -2*b) :
+    a + 2*b = 0 := by omega
+
+-- mu = p/q, q positive. Signs after dropping positive factors.
+theorem mass_window (p q : Int) (hq : q > 0) :
+    (q-p > 0 ∧ 2*q-p > 0) ↔ p < q := by omega
+
+-- Cleared-denominator form of 1/(2*b) = slope, b = numerator/denominator.
+theorem threshold_match (numerator denominator : Int)
+    :
+    (10*denominator = 12*numerator ↔ 5*denominator = 6*numerator) ∧
+    (10*denominator = 6*numerator ↔ 5*denominator = 3*numerator) := by omega
 
 end UCSHTheory

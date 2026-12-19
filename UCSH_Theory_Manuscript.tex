@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.4: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.5: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -678,6 +678,171 @@ quadratic kernels. They do not by themselves prescribe a causal
 contour, establish a physical particle spectrum, or settle quantum
 unitarity. The analysis counts real zeros only.
 
+\section{A tensor sum rule, masses and complex zeros}
+Keep the flat quadratic hypotheses of Section 11. Permit a real signed
+finite measure $\nu$ on $[q_0,q_1]\subset(0,\infty)$ and
+\[
+ h(u)=\int e^{-qu}d\nu(q).
+\]
+We also allow a finite sum of polynomials times exponentials of positive
+rate. These follow by rate differentiation on a compact interval.
+Define $J_1(v)=\int_v^\infty h(u)du$ and
+$J_2(v)=\int_v^\infty(u-v)h(u)du$. Remove the full local flat volume
+density as in Section 8. In particular this prescription does nothing
+when $J_2(0)=0$. Set $w=t(1-t)$. In the fixed normalizations of
+Section 11 the response factors are
+\begin{align*}
+ K_h(x)&=24\int_0^1
+ \left[\frac{J_2(xw)-J_2(0)}{x}+\frac{J_1(xw)}4\right]dt,\\
+ A_h(x)&=6\int_0^1 w h(xw)\,dt .
+\end{align*}
+Indeed one heat profile of rate $q$ contributes
+$24[B(qx)+1]/(q^2x)$ and $-6F'(qx)$ respectively. The added one
+removes the volume coefficient. Substituting the primitives proves
+the formulas by linearity. The infrared values are
+$K_h(0)=2J_1(0)$ and $A_h(0)=h(0)$ since $\int_0^1w\,dt=1/6$.
+
+\begin{prop}
+The tensor response satisfies
+$\int_0^\infty x^{-1/2}K_h(x)\,dx=0$.
+Consequently every such profile with positive Einstein coefficient
+has a positive real tensor zero, even with signed weights.
+\end{prop}
+\begin{proof}
+Let $M=\int_0^\infty v^{-1/2}J_1(v)\,dv$.
+Since $J_2'=-J_1$, integration by parts gives
+\[
+ \int_0^\infty v^{-3/2}(J_2(v)-J_2(0))\,dv=-2M .
+\]
+Boundary terms vanish by linear growth of the difference at zero
+and boundedness at infinity. Absolute convergence follows by replacing
+$h$ by $|h|$ in the primitives and the integrated difference.
+Changing variables $v=xw$ for $0<t<1$ now gives
+\[
+ \frac1{24}\int_0^\infty\frac{K_h(x)}{\sqrt{x}}\,dx
+ =M\left[-2\int_0^1\sqrt w\,dt+\frac14\int_0^1\frac{dt}{\sqrt w}\right]
+ =M(-2\pi/8+\pi/4)=0 .
+\]
+Both angular integrals are finite. Continuity and positivity near zero
+force a negative value elsewhere and hence a crossing.
+\end{proof}
+This conclusion also holds whenever the displayed primitive representation
+and the same integrability conditions hold. We have not derived that
+representation for arbitrary spectral functionals. This proof concerns
+the tensor response only and does not exclude extra independent terms.
+
+\paragraph{Independent repair at quadratic order.}
+Consider the explicitly modified factors
+$\widehat K=K_f+3x/5$, $\widehat A=A_f+3x/10$.
+These are independent local derivative additions to the inverse kernels,
+outside the pure trace ansatz. They preserve both infrared normalizations.
+For $x\ge0$, write the original integrands as
+$12[(1/4-w)-xw/4]e^{-xw}$ and
+$6w(1-xw/2)e^{-xw}$. Since $0\le w\le1/4$,
+using $e^{-xw}\ge1-xw$ on the positive terms and
+$e^{-xw}\le1$ on the subtracted terms gives
+$K_f\ge1-3x/5$ and $A_f\ge1-3x/10$.
+For negative $x$ all Taylor terms beyond the linear term are positive
+by Section 11. Thus both modified factors are at least one on the entire
+real axis. This does not make them zero-free over the complex plane.
+
+\paragraph{Complex obstruction.}
+In fact $K_f,K_g,A_f,A_g,\widehat K,\widehat A$ each have infinitely
+many nonreal zeros. Their integral formulas imply a bound by a polynomial
+in $|x|$ times $e^{|x|/4}$, hence entire order at most one.
+On the positive axis
+$F=2/x+4/x^2+24/x^3+O(x^{-4})$ by expanding the density
+$2(1-4w)^{-1/2}$ near zero in its Laplace integral. The part away
+from zero is exponentially small. Differentiation inserts powers of
+$-w$, giving the differentiated expansions. Thus
+$K_f\sim-36/x^2$, $K_g\sim-108/x^2$,
+$A_f\sim-24/x^3$, $A_g\sim-72/x^3$.
+With finitely many zeros Hadamard factorization \cite{had} would give
+$P(x)e^{ax+b}$. Reality gives real $a$ by taking a monic polynomial
+of the conjugation-invariant zeros. Algebraic asymptotics force $a=0$.
+Decay excludes a nonzero polynomial for the original four factors.
+The modified pair grow linearly but have nonvanishing higher Taylor
+coefficients. Their polynomial representation is likewise impossible.
+Section 11 and the real lower bounds leave only finitely many real zeros.
+
+\paragraph{Two explicit certificates.}
+For each modified response a disk of radius $10^{-8}$ about the listed
+center contains exactly one zero. The conjugate disk does as well.
+\begin{center}
+\begin{tabular}{lrr}
+& Real part & Imaginary part\\ \hline
+$\widehat K$ & $-0.4709051958682982$ & $2.9730061533553526$\\
+$\widehat A$ & $-1.0321731542018999$ & $4.5880971038660520$
+\end{tabular}
+\end{center}
+Use the degree-79 Taylor polynomial $P$ at zero and the tail bound
+of Section 11. On $z=c+w$, $|w|=\rho$, compare $P'(c)w$ with the
+remaining terms by Rouch\'e's theorem. Rational Horner evaluation tracks
+$P(c)$, $P'(c)$ and an upper bound $E$ on degree two and above.
+At each multiplication by $c+w$, update
+$E\gets(|\Re c|+|\Im c|+\rho)E+\rho^2(|\Re d|+|\Im d|)$
+where $d$ is the previous linear coefficient. The linear lower bounds
+exceed $6.4\,10^{-9}$ and $3.9\,10^{-9}$ respectively. The sums of
+constant, nonlinear and tail bounds are below $4\,10^{-17}$ each.
+Thus neither repair passes the complex zero test.
+
+\paragraph{A positivity diagnostic.}
+If a scalar channel admits the unsubtracted positive representation
+$D(x)=Z/x+\int_{0^+}^\infty (x+t)^{-1}d\mu(t)$ with $Z=1$,
+then $xD(x)\ge1$ for $x>0$. For either repaired inverse kernel
+$xQ(x)$ we instead have $xD(x)=1/Q(x)<1$ for $x>0$ by the strict
+exponential bounds. This excludes that representation under these
+hypotheses, not every gauge-fixed or constrained physical theory.
+No retarded contour or interacting unitarity is inferred.
+
+\paragraph{Constant masses.}
+With the same subtraction and $\mu=sm^2\ge0$, the shifted profile
+$f(u+\mu)=e^{-\mu}[f(u)-(\mu/2)e^{-u}]$ gives
+\[
+ K_\mu=e^{-\mu}\left[K_f-\frac{12\mu}{x}(B+1)\right],\qquad
+ A_\mu=e^{-\mu}(A_f+3\mu F').
+\]
+The infrared factors are $e^{-\mu}(1-\mu)$ and
+$e^{-\mu}(1-\mu/2)$. The tensor sum rule still applies for $\mu<1$.
+For a finite constant matrix commuting with the gauge action, add the
+responses over equal-charge mass eigenstates. For each power $(-x)^n$
+the massless coefficients in Section 11 acquire factors
+$e^{-\mu}(1-\mu/(n+1))$ and $e^{-\mu}(1-\mu/(n+2))$ respectively.
+The rational tests bracket positive roots for three masses without
+assuming uniqueness. Nonconstant masses and gauge mixing require
+additional terms.
+
+\paragraph{A positive continuum benchmark outside the trace ansatz.}
+To preserve both infrared values and the original linear coefficients
+consider, separately for each channel,
+\[
+ Q_b(x)=(1+x/b)^{-1/2},\quad
+ D_b(x)=\frac{1}{xQ_b(x)},\qquad
+ b_K=5/6,\quad b_A=5/3 .
+\]
+Take the principal square root on the plane cut along $(-\infty,-b]$.
+Then $Q_b(0)=1$, $Q_b'(0)=-1/(2b)$, and $D_b$ has only the unit
+pole at zero on that sheet. There is a threshold rather than a second
+isolated pole. The following identity exhibits positive spectral weight:
+\[
+ D_b(x)=\frac1x+\int_b^\infty
+ \frac{\sqrt{t/b-1}}{\pi t(x+t)}\,dt .
+\]
+Indeed for $x>0$ the substitution $t=b(1+u^2)$ gives the integral
+$2/(\pi b)\int_0^\infty u^2/[(u^2+1)(u^2+1+x/b)]\,du
+=1/[b(1+\sqrt{1+x/b})]$ by partial fractions.
+Analytic continuation gives the stated identity off the cut and pole.
+For scalar tests this yields a positive superposition of free massive
+covariances plus a massless one. The commutator obtained by the same
+superposition is supported in the light cone: each Pauli--Jordan
+distribution vanishes on spacelike test functions and the mass integral
+converges after Schwartz smearing by rapid momentum decay.
+This is only a free scalar-channel diagnostic. Projectors, gauge
+constraints and interacting vertices require separate analysis.
+The threshold and slower $x^{-1/2}$ propagator decay are costs.
+The slope matching selects $b$ within this family, not the family
+itself. No derivation from a common UCSH trace is claimed.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -703,5 +868,7 @@ operator on spheres and real hyperbolic spaces,
 \href{https://arxiv.org/abs/1804.09944}{arXiv:1804.09944}.
 \bibitem{cz} A. Codello and O. Zanusso, On the non-local heat kernel
 expansion, \href{https://arxiv.org/abs/1203.2034}{arXiv:1203.2034}.
+\bibitem{had} Math 246B, Lecture 19, Hadamard factorization,
+\href{https://pillowmath.github.io/Math\%20246B/Lec19.pdf}{lecture notes}.
 \end{thebibliography}
 \end{document}

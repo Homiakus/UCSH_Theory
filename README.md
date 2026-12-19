@@ -1,12 +1,31 @@
-# UCSH 4.4 · Tensor and gauge response at finite momentum
+# UCSH 4.5 · A tensor sum rule and a positive continuum benchmark
 
-**Does the extra tensor pole survive beyond the derivative truncation?** Yes, in the flat massless quadratic model. Both filters have a positive Euclidean zero. No finite positive mixture of their rescaled copies eliminates all such zeros.
+**Can a signed spectral filter remove every positive Euclidean tensor zero?** Within the flat, volume-subtracted heat-profile class of Section 12, a positive Einstein coefficient forces a sign change. Independent local additions can remove real zeros but leave complex zeros.
 
-[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/FORM_FACTORS_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
+[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/OBSTRUCTION_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## New in 4.4
+## New in 4.5
+
+For signed heat mixtures with rates in a compact positive interval and finite sums of polynomial-exponential profiles, the normalized tensor response satisfies
+
+$$
+\int_0^\infty K_h(x)\frac{dx}{\sqrt{x}}=0.
+$$
+
+Here $x=sp_E^2$. This result uses the geometric Dirac branch at quadratic field order with the entire flat volume density subtracted. It does not constrain all possible gravitational actions.
+
+| Approach | Result | Remaining issue |
+|---|---|---|
+| Change the profile within the class | Positive infrared tensor normalization forces a positive zero | Signed weights do not suffice |
+| Cancel the linear slopes by local additions | Both modified factors are at least one on the real axis | Infinitely many nonreal zeros; two conjugate pairs localized by rational bounds |
+| Shift the original profile by a constant mass | Both kinetic coefficients are positive for $0\le sm^2<1$ | Tensor obstruction persists throughout this window |
+| Use an independent square-root continuum | Same low-momentum slopes, positive scalar density and no extra isolated poles on the principal sheet | A branch cut, slower ultraviolet decay and no derivation from the common trace |
+
+[Section 12 in Russian](docs/OBSTRUCTION_RU.md) · [Disk certificates and mass tests](verify_obstruction.py) · [Version 4.4](https://github.com/Homiakus/UCSH_Theory/tree/6e89fe4ea8d6eaad530782d12d541d77c558c2c3)
+
+## Baseline in 4.4
 
 Section 11 retains all momentum powers at second order in the fields. The variable is $x=sp_E^2$. The table lists zeros of normalized response factors, before inversion, without the overall kinetic momentum factor.
 
@@ -17,7 +36,7 @@ Section 11 retains all momentum powers at second order in the fields. The variab
 | Abelian gauge | f | 14.1393355343 | none | 1 |
 | Abelian gauge | g | 19.0426223531 | none | 0 |
 
-The old estimate 5/3 comes from linearizing the tensor factor for f. Proposition 5 counts real zeros analytically. [Rational interval tests](verify_form_factors.py) bound the five nonzero roots to width 1e−11 and check the signs independently by quadrature. Complex zeros, causal boundary conditions, and interacting stability remain open. No particle interpretation is assumed.
+The old estimate 5/3 comes from linearizing the tensor factor for f. Proposition 5 counts real zeros analytically. [Rational interval tests](verify_form_factors.py) bound the five nonzero roots to width 1e−11 and check the signs independently by quadrature. Section 12 extends this analysis to complex zeros. Interacting stability remains open. No particle interpretation is assumed.
 
 ## Local approximation in 4.3
 
@@ -85,9 +104,9 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 
 ## Verification record
 
-| Module | Checked in 4.4 | What the check covers |
+| Module | Checked in 4.5 | What the check covers |
 |---|---:|---|
-| [Lean core](UCSHTheoryProofs.lean) | 19 lemmas | Split maps, charge sums and integer coefficient arithmetic |
+| [Lean core](UCSHTheoryProofs.lean) | 22 lemmas | Split maps, charge sums and integer coefficient arithmetic |
 | [Lean + Mathlib](UCSHOperators.lean) | 7 lemmas | Noncommuting products, square comparison, chirality and mass |
 | [Z3](verify_ucsh_z3_proofs.py) | 11 queries | 8 UNSAT and 3 expected SAT witnesses |
 | [Flat model](verify_ucsh_theory.py) | 7 tests | 625 matrix blocks, moments and conditional estimates |
@@ -95,6 +114,7 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [Moving product](verify_dynamic.py) | 3 tests | Time-dependent spectrum, four-sphere and internal matrix |
 | [Lorentzian sector](verify_lorentzian.py) | 6 tests | Lapse, de Sitter, tensor contraction, pole, filter moments and sphere sum |
 | [Form factors](verify_form_factors.py) | 4 tests | Normalization, rational brackets, integral cross-check and Taylor coefficients |
+| [Tensor obstruction](verify_obstruction.py) | 7 tests | Complex disks, mass shifts, signed profiles, sum rule and continuum |
 
 The Lean modules imported successfully without sorryAx. They do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
@@ -106,6 +126,7 @@ The Lean modules imported successfully without sorryAx. They do not formalize th
 4. [Sections 7–8 in Russian](docs/DYNAMICS_RU.md) explain the dynamic discrepancy and the subtraction prescription.
 5. [Sections 9–10 in Russian](docs/LORENTZIAN_RU.md) describe the local continuation, tensor test and profile tradeoff.
 6. [Section 11 in Russian](docs/FORM_FACTORS_RU.md) explains the real-zero count and the restriction on mixtures.
+7. [Section 12 in Russian](docs/OBSTRUCTION_RU.md) covers the sum rule, real-axis repair, complex obstruction and positive continuum.
 
 Open problems include general anisotropic slices, spacetime-dependent masses and continuation beyond the local expansion. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
 
