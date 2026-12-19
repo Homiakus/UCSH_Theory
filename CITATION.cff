@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript or formal verification suite, please cite it as below."
 type: software
-title: "UCSH 4.3: A semifinite Wick-Krein model and the limits of its physical interpretation"
-version: "4.3.0"
+title: "UCSH 4.4: A semifinite Wick-Krein model and the limits of its physical interpretation"
+version: "4.4.0"
 date-released: "2026-12-19"
 repository-code: "https://github.com/Homiakus/UCSH_Theory"
 license: CC-BY-4.0
@@ -21,5 +21,5 @@ keywords:
   - "Lean 4 theorem prover"
   - "Z3 SMT formal verification"
 abstract: >-
-  Explicit semifinite Fourier model, warped products, Lorentzian truncation, spectral filter comparison, spectral moments and conditional
+  Explicit semifinite Fourier model, warped products, Lorentzian truncation, tensor and gauge form factors, spectral moments and conditional
   phenomenology. Companion scripts check restricted identities and examples.

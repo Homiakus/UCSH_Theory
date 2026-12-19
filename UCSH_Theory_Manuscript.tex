@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.3: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.4: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -557,6 +557,127 @@ by $A_4$ of the same spectral trace. It changes sign for $u>3$.
 We retain $f$ as the baseline. The comparison is neither a dynamical
 selection principle nor a proof that higher orders introduce no poles.
 
+\section{Flat quadratic response at arbitrary Euclidean momentum}
+We now keep all derivatives at second order in field amplitude.
+Work on flat Euclidean $\mathbb R^4$ with decaying perturbations,
+subtracting the background trace. Use the geometric Dirac branch,
+zero masses and cosmological term, no independent local counterterms
+and the normalized amplification of Section 1. These are continuum
+kernels with no finite-volume winding terms. Let $x=sp_E^2$ and
+\[
+ F(x)=\int_0^1 e^{-xt(1-t)}\,dt,\qquad
+ F_n=\int_0^1[t(1-t)]^n\,dt/n!=\frac{n!}{(2n+1)!}.
+\]
+Then $F=\sum F_n(-x)^n$ is entire. Integration by parts gives
+$1=(1+x/2)F+2xF'$. For a Laplace operator with positive potential
+convention $\nabla^*\nabla+U$ use the nonlocal heat expansion
+of Codello and Zanusso \cite{cz}. The quadratic form factors multiplying
+Ricci, bundle curvature and potential pairs are respectively
+\[
+ f_{\rm Ric}=\frac{F-1+x/6}{x^2},\qquad
+ f_\Omega=\frac{1-F}{2x},\qquad f_U=F/2.
+\]
+Singularities at zero are removable. Curvature-cubic terms cannot
+contribute at quadratic amplitude about this background.
+
+\paragraph{Transverse traceless metric sector.}
+Suppress the factor $r(4\pi s)^{-2}h_{ij}(-p)h_{ij}(p)$ and the momentum
+integral. The volume term contributes $-1$ for four spin components.
+The integrated scalar curvature at quadratic order contributes
+$-p_E^2 h^2/4$ before the heat coefficient $-s/3$.
+Linear scalar curvature vanishes. The linearized Riemann pair equals
+four Ricci pairs at each momentum in this sector, by the quadratic
+Euler identity. The spin trace gives $-1/2$ times the Riemann pair.
+Thus the unfiltered heat coefficient is
+\[
+ B=-1+x/12+\tfrac{x^2}{4}(4 f_{\rm Ric}-2 f_\Omega)
+   =(1+x/4)F-2 .
+\]
+Acting on $s^{-2}B$ with $1+(s/2)\partial_s$ leaves
+$s^{-2}xB'/2$. Normalizing by the Einstein coefficient $x/24$
+and using $g(u)=-uf'(u)$ gives
+\[
+ K_f=12B',\qquad K_g=K_f-xK_f',\qquad
+ K_f=1-3x/5+O(x^2),\qquad K_g=1+O(x^2).
+\]
+In particular the root $5/3$ from Section 9 is only a linear estimate.
+
+\paragraph{Gauge sector.}
+Use a unit-charge Dirac spinor with Abelian connection $\partial+iA$.
+For real field strength $J$, $\Omega=iJ I_4$ and
+$U=-i[\gamma^\mu,\gamma^\nu]J_{\mu\nu}/4$ give
+$\Tr\Omega^2=-4J^2$ and $\Tr U^2=2J^2$ with Euclidean Clifford matrices.
+After stripping the field-strength pair, the heat response is
+$2f_U-4f_\Omega=-4F'$ with value $2/3$ at zero.
+Here the overall $s^2$ cancels the trace prefactor. Dividing both
+filtered responses by the same $2/3$ yields
+\[
+ A_f=-6(F'+xF''/2),\qquad A_g=-xA_f',\qquad
+ A_f(0)=1,\quad A_g(x)=3x/10+O(x^2).
+\]
+The gauge potential kernel already carries a factor $p_E^2$.
+Therefore $g$ has no ordinary two-derivative gauge term.
+
+\begin{prop}
+Each of $K_f,K_g,A_f,A_g$ has exactly one positive real zero,
+and each is simple. On the negative real axis only $K_g$ has a zero,
+also unique and simple. At zero only $A_g$ vanishes.
+\end{prop}
+\begin{proof}
+Put $y=x/4$. Write $e^yQ(4y)=\sum c_n(Q)y^n/n!$ and
+$d_n=(2n-1)(2n+1)(2n+3)$. Substituting
+$F(4y)=e^{-y}\int_0^1 e^{yt^2}dt$ and integrating powers of $t$
+gives
+\begin{align*}
+ c_n(K_f)&=-3(6n+1)/d_n,& c_n(A_f)&=-3/d_n,\\
+ c_n(K_g)&=-3(36n^2-28n-3)/[(2n-3)d_n],&
+ c_n(A_g)&=n[c_{n-1}(A_f)-c_n(A_f)]
+\end{align*}
+with $c_0(A_g)=0$. For instance $K_f$ uses the integrand
+$3[t^2-y(1-t^2)]e^{yt^2}$ after reweighting.
+The $f$ sequences start positive and are strictly negative from
+$n=1$. Their sums decrease from a positive value to minus infinity.
+For $g$ the constant is nonnegative, the linear coefficient positive
+and every higher coefficient negative. Dividing by $y>0$ gives
+strictly negative derivative and exactly one crossing.
+For $x=-v<0$, the coefficients of $K_f(-v)$ and $A_f(-v)$ are
+$12(n+1)(F_n/4-F_{n+1})$ and $3(n+1)(n+2)F_{n+1}$, both positive.
+For $K_g$ multiply the first sequence by $1-n$, for $A_g$ the
+second by $-n$. The former starts at one and strictly decreases
+as a function of $v>0$ to minus infinity, while the latter is negative.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrr}
+Response & Positive zero & Negative zero\\ \hline
+$K_f$ & 2.6056307024 & none\\
+$K_g$ & 5.0845280306 & $-2.3792924630$\\
+$A_f$ & 14.1393355343 & none\\
+$A_g$ & 19.0426223531 & none
+\end{tabular}
+\end{center}
+The accompanying rational test brackets each nonzero root within
+width $10^{-11}$. Indeed $F_n\le 4^{-n}/n!$. For $|x|\le20$
+the four series terms are bounded by $100(n+1)^2 5^n/n!$.
+The majorant ratio is below $1/2$ from $n=80$, so twice the
+first omitted bound suffices after degree 79.
+
+\paragraph{A restriction on profile repair.}
+For any nonempty finite sum of profiles $w_i f(q_i u)$ or
+$w_i g(q_i u)$ with $w_i,q_i>0$, the metric response relative to
+the original normalization is $\sum_i(w_i/q_i)K_i(q_i x)$.
+It is positive near zero and negative beyond the largest rescaled
+positive root. Thus such mixtures cannot eliminate all positive
+zeros. The same argument applies to the gauge sum with weights $w_i$.
+It need not give uniqueness for mixtures. Signed weights, further
+operators and loop corrections are outside this statement.
+
+Under the formal substitution $x=-sz$, positive zeros correspond to
+negative $z$. The simple zeros give poles of the respective inverse
+quadratic kernels. They do not by themselves prescribe a causal
+contour, establish a physical particle spectrum, or settle quantum
+unitarity. The analysis counts real zeros only.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -580,5 +701,7 @@ operator on spheres and real hyperbolic spaces,
 \href{https://arxiv.org/abs/gr-qc/9505009}{arXiv:gr-qc/9505009}.
 \bibitem{quad} A. Salvio, Quadratic Gravity,
 \href{https://arxiv.org/abs/1804.09944}{arXiv:1804.09944}.
+\bibitem{cz} A. Codello and O. Zanusso, On the non-local heat kernel
+expansion, \href{https://arxiv.org/abs/1203.2034}{arXiv:1203.2034}.
 \end{thebibliography}
 \end{document}

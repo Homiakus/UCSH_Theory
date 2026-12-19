@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.3. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.4. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -129,5 +129,33 @@ def profileMultiplier (j : Int) : Int := -(j*(j+2))
 theorem profile_orders :
     profileMultiplier (-2) = 0 ∧ profileMultiplier (-1) = 1 ∧
     profileMultiplier 0 = 0 ∧ profileMultiplier 1 = -3 := by decide
+
+-- Signs after clearing denominators in Section 11; the analytic
+-- interchange of differentiation and summation is outside this file.
+theorem reweighted_kg_numerator (n : Int) (hn : 2 ≤ n) :
+    0 < 36*(n*n) - 28*n - 3 := by
+  have h := Int.mul_le_mul_of_nonneg_left hn (show 0 ≤ n by omega)
+  omega
+
+theorem reweighted_kg_denominator (n : Int) (hn : 2 ≤ n) :
+    0 < (2*n-3)*(2*n-1)*(2*n+1)*(2*n+3) := by
+  apply Int.mul_pos
+  · apply Int.mul_pos
+    · apply Int.mul_pos <;> omega
+    · omega
+  · omega
+
+theorem majorant_ratio (n : Int) (hn : 80 ≤ n) :
+    10*((n+2)*(n+2)) < (n+1)*((n+1)*(n+1)) := by
+  have a : (n+2)*(n+2) ≤ (2*(n+1))*(2*(n+1)) := by
+    apply Int.mul_le_mul <;> omega
+  have b := Int.mul_le_mul_of_nonneg_right (show 41 ≤ n+1 by omega)
+    (show 0 ≤ (n+1)*(n+1) from Int.mul_nonneg (by omega) (by omega))
+  have c : 0 < (n+1)*(n+1) := Int.mul_pos (by omega) (by omega)
+  have e : (2*(n+1))*(2*(n+1)) = 4*((n+1)*(n+1)) := by
+    rw [show (4:Int) = 2*2 by decide]
+    ac_rfl
+  rw [e] at a
+  omega
 
 end UCSHTheory
