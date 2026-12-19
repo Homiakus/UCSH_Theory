@@ -1,3 +1,5 @@
+> **Архив UCSH 3.0.** Утверждения о доказанности и численных предсказаниях пересмотрены. См. [разбор исправлений](../AUDIT_RU.md) и [актуальную рукопись](../../UCSH_Theory_Manuscript.pdf).
+
 # ЕДИНАЯ КАТЕГОРИАЛЬНО-СПЕКТРАЛЬНАЯ ГОЛОГРАФИЧЕСКАЯ ТЕОРИЯ ВСЕЛЕННОЙ
 ## (Unified Categorical-Spectral Holographic Field Theory of the Universe — UCSH-Theory v3.0: Rigorous Mathematical Proof Edition)
 
