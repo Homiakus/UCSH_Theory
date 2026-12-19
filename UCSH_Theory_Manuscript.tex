@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.5: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.6: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. A separate covariant action reproduces the free continuum kernels and passes a conserved-source test but is sensitive to local deformations. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -843,6 +843,161 @@ The threshold and slower $x^{-1/2}$ propagator decay are costs.
 The slope matching selects $b$ within this family, not the family
 itself. No derivation from a common UCSH trace is claimed.
 
+\section{A covariant realization of the continuum benchmark}
+The following Euclidean action is a new ansatz outside the pure
+spectral trace. Use the geometric convention of Section 8, $C>0$,
+zero cosmological term, $s>0$ and a real Abelian two-form $F=dA$.
+On a closed Riemannian four-manifold let $L_W=\nabla^*\nabla$ on
+Weyl-type tensors and $L_F=d\delta+\delta d$ on two-forms.
+They are nonnegative self-adjoint with their standard elliptic
+realizations. For the flat calculation use their Euclidean continuum
+versions, with decaying perturbations. Write $\langle\, ,\,\rangle_g$
+for the integrated full component contraction (no factorial).
+Define
+\[
+ Q_b(z)=(1+z/b)^{-1/2},\qquad
+ P_b(z)=\frac{Q_b(z)-1}{z}
+       =-\frac{1}{b\sqrt{1+z/b}(1+\sqrt{1+z/b})}.
+\]
+The second formula includes zero. Choose $b_K=5/6$, $b_A=5/3$.
+Consider
+\[
+ S_E=-C\int R\,dV+
+ \frac{Cs}{2}\langle W,P_{b_K}(sL_W)W\rangle_g+
+ \frac14\langle F,Q_{b_A}(sL_F)F\rangle_g .
+\]
+Pullback intertwines these natural operators and their spectral
+calculus. Thus the action is diffeomorphism invariant, and $F$ makes
+Abelian gauge invariance manifest. Different curvature-dependent
+choices of Laplacian can produce the same flat Hessian. No uniqueness
+or Lorentzian prescription for the nonlinear action is implied.
+
+\begin{prop}
+At flat space and $A=0$ the transverse photon and transverse traceless
+metric kernels acquire exactly the two factors of Section 12.
+The transverse scalar metric block is unmodified.
+\end{prop}
+\begin{proof}
+Let $x=sp_E^2$. The background curvatures vanish, so the operator
+variations first enter at cubic order. On the transverse vector,
+$F^2=2p_E^2 A^2$. For $p_E\ne0$ write $P_2$ for the traceless projector
+on symmetric tensors in the transverse three-plane and $P_0$ for
+the pure trace projector there. Gauge directions drop out.
+The Einstein quadratic action is
+$Cp_E^2 h(P_2-2P_0)h/4$ \cite{flatprop}. The linear Weyl pair is
+$p_E^4 hP_2h/2$. Indeed in a frame along the momentum, the three
+transverse diagonal and three off-diagonal components form a symmetric
+matrix $T$ and $hP_2h=\Tr(T^2)-(\Tr T)^2/3$. The trace perturbation
+is conformal modulo gauge. Multiplication by the common scalar
+$P_{b_K}(x)$ leaves this decomposition unchanged. The spin-two
+multiplier becomes $1+xP_{b_K}(x)=Q_{b_K}(x)$.
+\end{proof}
+As a check, the induced local $W^2$ coefficient is $-Cs/(4b_K)$,
+equal to $-r/(320\pi^2)$ for the massless normalization of Section 8.
+On conformally flat backgrounds the Weyl term and its first variation
+vanish, provided the variation exists. The gauge sector is independently
+normalized. This construction fixes neither Newton's constant nor the
+relative charge normalization.
+
+\subsection{First interaction terms}
+Use a common Hilbert space for varying metrics by absorbing the
+square root of the density and fiber metric in the tensor fields and
+conjugating the operators accordingly. Denote the resulting field by
+$U$ and dimensionless operator by $Z$. For either quadratic pairing
+with profile $q$, set
+$U=\epsilon U_1+\epsilon^2 U_2+\cdots$,
+$Z=Z_0+\epsilon Z_1+\cdots$. Its cubic coefficient is
+\[
+ 2\langle U_2,q(Z_0)U_1\rangle+
+ \langle U_1,Dq(Z_0)[Z_1]U_1\rangle .
+\]
+Use the prefactors in $S_E$. For $F$ this is the metric--photon--photon
+coupling, including the change of pairing in $U_2$.
+For $W$ it gives the nonlocal correction to the Einstein cubic term.
+There is no pure three-photon coupling. For finite mode matrices
+$(Dq(Z)[V])_{ij}=q^{[1]}(\lambda_i,\lambda_j)V_{ij}$
+in an eigenbasis, where $q^{[1]}(a,d)=(q(a)-q(d))/(a-d)$ extended
+by $q'(a)$ on the diagonal. In particular, putting $r_a=\sqrt{1+a/b}$,
+\[
+ Q_b^{[1]}(a,d)=-\frac{1}{b r_a r_d(r_a+r_d)},\qquad
+ P_b^{[1]}(a,d)=\frac{1+r_a+r_d}
+ {b^2r_a r_d(r_a+r_d)(1+r_a)(1+r_d)} .
+\]
+The formulas follow by rationalization. For a skew generator $J$,
+$Dq(Z)[JZ-ZJ]=Jq(Z)-q(Z)J$ and the pairing variation cancels
+for $\delta U=JU$. This matrix identity checks covariance under
+basis changes. It is not a quantum Ward identity. The expansion for
+unbounded metric variations is formal unless common-domain
+differentiability is established. No loop amplitude is evaluated.
+
+\section{Conserved sources and stability of the ansatz}
+Strip positive normalizations and longitudinal gauge terms. Inverting
+the two blocks of the metric quadratic form gives
+\[
+ \Pi(x)=\frac{P_2-P_0/2}{x}+
+ P_2\int_{b_K}^\infty\frac{\rho_{b_K}(t)}{x+t}\,dt,
+ \qquad \rho_b(t)=\frac{\sqrt{t/b-1}}{\pi t}.
+\]
+Here the first term is understood by saturation with conserved sources
+before taking the null limit. For the photon use the same scalar
+representation with $b_A$ on transverse vectors.
+The boundary value $-\Im D_b(-t+i0)/\pi$ equals $\rho_b(t)$ above
+threshold and vanishes between zero and threshold. Physical squared
+mass along the cut is $t/s$.
+
+\begin{prop}
+With the flat spectral continuation of Section 12 the free exchange
+has nonnegative massless residues and continuum weights on conserved
+sources. Multiplying the entire Einstein exchange by $1/Q_{b_K}$
+would fail this test.
+\end{prop}
+\begin{proof}
+Use Lorentzian signature $(-+++)$ and real sources, or the Hermitian
+extension for complex sources. In the timelike rest frame conservation
+sets temporal components to zero. The spin-two weight for a spatial
+matrix $T$ is $\|T-I\Tr T/3\|^2\ge0$, and the vector weight is
+$|\mathbf J|^2$. At a null momentum proportional to $(1,0,0,1)$,
+conservation cancels temporal and longitudinal terms in
+$T_{\mu\nu}T^{\mu\nu}-(T^\mu{}_\mu)^2/2$, leaving
+$(T_{11}-T_{22})^2/2+2T_{12}^2$. For the photon it leaves
+$J_1^2+J_2^2$. These are the massive and massless polarization sums
+on conserved sources \cite{massive}. If the continuum instead carried
+the massless trace coefficient $1/2$, the timelike spatial source
+$T=I_3$ would give $3-9/2=-3/2$. The Weyl construction avoids this.
+\end{proof}
+This test uses free conserved-source exchange. It does not prove
+positivity for arbitrary gauge-fixed fields, the optical theorem for
+interacting amplitudes or nonlinear causality.
+
+\subsection{An exact local deformation test}
+Add a real local slope $\epsilon x$ to one normalized factor, keeping
+the zero-momentum normalization fixed. Let $c=\epsilon b$.
+On the principal sheet $y=\sqrt{1+x/b}$ has $\Re y>0$ away from the
+cut, and additional zeros obey
+\[
+ y^3-y+1/c=0,\qquad x=b(y^2-1),\qquad c\ne0.
+\]
+For $c<0$ there is exactly one allowed root, real with $y>1$.
+The other roots have negative real part by the sum and product of roots.
+For $c>0$ one root lies below $-1$ and the other two have positive
+real parts. The minimum at $y=1/\sqrt3$ gives the classification:
+\begin{center}
+\begin{tabular}{ll}
+Range & Additional principal-sheet poles of the inverse kernel\\ \hline
+$c<0$ & one positive real pole\\
+$0<c<3\sqrt3/2$ & one nonreal conjugate pair\\
+$c=3\sqrt3/2$ & double pole at $x=-2b/3$\\
+$c>3\sqrt3/2$ & two real poles between $-b$ and zero
+\end{tabular}
+\end{center}
+In the last case the two residues $1/[x Q_\epsilon'(x)]$ have
+opposite signs, where $Q_\epsilon=Q_b+\epsilon x$.
+Thus the absence of extra isolated poles is not open along this
+one-parameter deformation. As $c$ tends to zero the roots escape to
+large $|x|$. A low-energy Taylor correction alone cannot justify
+extrapolating the deformed kernel there. This is a sensitivity test
+of an exact ansatz, not a calculation of radiative corrections.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -870,5 +1025,10 @@ operator on spheres and real hyperbolic spaces,
 expansion, \href{https://arxiv.org/abs/1203.2034}{arXiv:1203.2034}.
 \bibitem{had} Math 246B, Lecture 19, Hadamard factorization,
 \href{https://pillowmath.github.io/Math\%20246B/Lec19.pdf}{lecture notes}.
+\bibitem{flatprop} T. Biswas, T. Koivisto and A. Mazumdar, Nonlocal
+theories of gravity: the flat space propagator,
+\href{https://arxiv.org/abs/1302.0532}{arXiv:1302.0532}.
+\bibitem{massive} K. Hinterbichler, Theoretical Aspects of Massive Gravity,
+\href{https://arxiv.org/abs/1105.3735}{arXiv:1105.3735}.
 \end{thebibliography}
 \end{document}

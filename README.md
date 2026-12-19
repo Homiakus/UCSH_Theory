@@ -1,12 +1,25 @@
-# UCSH 4.5 · A tensor sum rule and a positive continuum benchmark
+# UCSH 4.6 · Covariant action and polarization tests
 
-**Can a signed spectral filter remove every positive Euclidean tensor zero?** Within the flat, volume-subtracted heat-profile class of Section 12, a positive Einstein coefficient forces a sign change. Independent local additions can remove real zeros but leave complex zeros.
+**Can the positive continuum preserve the physical polarizations?** A Weyl-sector modification reproduces the target spin-two response and keeps the Einstein trace channel. The resulting free exchange has nonnegative spectral weights on conserved sources. A uniform rescaling of the entire Einstein propagator fails this test.
 
-[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/OBSTRUCTION_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
+[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/COVARIANT_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## New in 4.5
+## New in 4.6
+
+[Sections 13–14 in Russian](docs/COVARIANT_RU.md) · [Nine tests](verify_covariant.py) · [Version 4.5](https://github.com/Homiakus/UCSH_Theory/tree/ff997b4eb53155301f65dbb702be0ff72dc8f33f)
+
+This is an independent covariant Euclidean action outside the pure trace class. Its flat quadratic kernels use the square-root profiles of Section 12. Only free exchange is continued with the positive spectral prescription.
+
+| Result | Test or limitation |
+|---|---|
+| Separate Weyl and Abelian form factors | Symbolic Hessian checks include longitudinal and trace perturbations |
+| Massive continuum and null residues | Positive on conserved sources. Using the wrong trace coefficient gives −3/2 for the spatial identity source |
+| First cubic variation | Matrix divided differences checked at repeated eigenvalues. Full momentum-space amplitudes remain open |
+| Exact addition of a local slope | Every nonzero slope creates extra principal-sheet poles in this ansatz. This is a sensitivity test, not a loop calculation |
+
+## Tensor obstruction in 4.5
 
 For signed heat mixtures with rates in a compact positive interval and finite sums of polynomial-exponential profiles, the normalized tensor response satisfies
 
@@ -98,16 +111,16 @@ lake exe cache get Mathlib/Algebra/Ring/Basic.lean Mathlib/Tactic/Abel.lean
 sh verify.sh --mathlib
 ~~~
 
-If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the seven Mathlib lemmas.
+If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the ten Mathlib lemmas.
 
 Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manuscript.tex**.
 
 ## Verification record
 
-| Module | Checked in 4.5 | What the check covers |
+| Module | Checked in 4.6 | What the check covers |
 |---|---:|---|
-| [Lean core](UCSHTheoryProofs.lean) | 22 lemmas | Split maps, charge sums and integer coefficient arithmetic |
-| [Lean + Mathlib](UCSHOperators.lean) | 7 lemmas | Noncommuting products, square comparison, chirality and mass |
+| [Lean core](UCSHTheoryProofs.lean) | 24 lemmas | Split maps, charge sums and integer coefficient arithmetic |
+| [Lean + Mathlib](UCSHOperators.lean) | 10 lemmas | Noncommuting products, square comparison, chirality and mass |
 | [Z3](verify_ucsh_z3_proofs.py) | 11 queries | 8 UNSAT and 3 expected SAT witnesses |
 | [Flat model](verify_ucsh_theory.py) | 7 tests | 625 matrix blocks, moments and conditional estimates |
 | [Static product](verify_curvature.py) | 3 tests | Two spin structures, filters and mass sensitivity |
@@ -115,6 +128,7 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [Lorentzian sector](verify_lorentzian.py) | 6 tests | Lapse, de Sitter, tensor contraction, pole, filter moments and sphere sum |
 | [Form factors](verify_form_factors.py) | 4 tests | Normalization, rational brackets, integral cross-check and Taylor coefficients |
 | [Tensor obstruction](verify_obstruction.py) | 7 tests | Complex disks, mass shifts, signed profiles, sum rule and continuum |
+| [Covariant model](verify_covariant.py) | 9 tests | Projectors, conserved sources, cut density, vertices and deformation poles |
 
 The Lean modules imported successfully without sorryAx. They do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
@@ -127,6 +141,7 @@ The Lean modules imported successfully without sorryAx. They do not formalize th
 5. [Sections 9–10 in Russian](docs/LORENTZIAN_RU.md) describe the local continuation, tensor test and profile tradeoff.
 6. [Section 11 in Russian](docs/FORM_FACTORS_RU.md) explains the real-zero count and the restriction on mixtures.
 7. [Section 12 in Russian](docs/OBSTRUCTION_RU.md) covers the sum rule, real-axis repair, complex obstruction and positive continuum.
+8. [Sections 13–14 in Russian](docs/COVARIANT_RU.md) cover the independent action, physical polarizations and sensitivity to local terms.
 
 Open problems include general anisotropic slices, spacetime-dependent masses and continuation beyond the local expansion. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
 

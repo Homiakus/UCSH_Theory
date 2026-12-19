@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.5. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.6. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -171,5 +171,21 @@ theorem threshold_match (numerator denominator : Int)
     :
     (10*denominator = 12*numerator ↔ 5*denominator = 6*numerator) ∧
     (10*denominator = 6*numerator ↔ 5*denominator = 3*numerator) := by omega
+
+-- Twice the timelike trace-source weight with the wrong projector.
+theorem trace_counterexample : (2: Int)*3 - 3*3 = -3 := by decide
+
+-- Twice the norm after null conservation, for integer amplitudes.
+theorem null_source_nonnegative (d f e : Int) :
+    0 ≤ (d-f)*(d-f) + 4*(e*e) := by
+  have sq (x : Int) : 0 ≤ x*x := by
+    by_cases h : 0 ≤ x
+    · exact Int.mul_nonneg h h
+    · have hn : 0 ≤ -x := by omega
+      have hx := Int.mul_nonneg hn hn
+      simpa only [Int.neg_mul, Int.mul_neg, Int.neg_neg] using hx
+  have a := sq (d-f)
+  have b := sq e
+  omega
 
 end UCSHTheory

@@ -54,4 +54,28 @@ theorem internal_mass (d chir m : A)
 theorem residue_numerator (z pole : A) :
     (z - pole) - z = -pole := by abel
 
+-- Infinitesimal covariance on a common algebraic core.
+theorem commutator_product (j x y : A) :
+    j*(x*y)-(x*y)*j = (j*x-x*j)*y+x*(j*y-y*j) := by
+  simp only [mul_sub, sub_mul, mul_assoc]
+  abel
+
+-- A change of orthonormal frame cancels in the full pairing.
+theorem pairing_frame_cancellation (left j q right : A) :
+    (-(left*j))*q*right + left*(j*q-q*j)*right +
+    left*q*(j*right) = 0 := by
+  simp only [mul_sub, sub_mul, mul_assoc, neg_mul]
+  abel
+
+-- Directional derivative of a two-sided inverse, conditional on
+-- the differentiated product equation.
+theorem inverse_variation (z inv dz dinv : A)
+    (h : inv*z = 1) (dh : dz*inv + z*dinv = 0) :
+    dinv = -(inv*dz*inv) := by
+  have p := congrArg (fun t => inv*t) dh
+  simp only [mul_add, ← mul_assoc, h, one_mul, mul_zero] at p
+  calc
+    dinv = (inv*dz*inv + dinv) - inv*dz*inv := by abel
+    _ = -(inv*dz*inv) := by rw [p, zero_sub]
+
 end UCSHOperators
