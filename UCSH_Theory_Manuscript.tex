@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.2: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.3: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 19, 2026}
 \begin{document}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -453,6 +453,110 @@ leading-order equations with the stated matter convention. They do
 not include the variation of higher coefficients or supply a
 Lorentzian continuation.
 
+\section{Lorentzian test of the local action}
+We continue only the local, massless, geometric coefficients through
+$A_4$, with $r$ copies. This is an additional prescription. It neither
+rotates an arbitrary smooth metric nor defines a Lorentzian heat trace.
+Use signature $(-+++)$, positive curvature for the round sphere and
+$t=-i\tau_E$, $S_E=-iS_L|_{t=-i\tau_E}$. For fields with an analytic
+continuation and the corresponding volume branch, $dt=-i\,d\tau_E$
+and the scalar contractions continue to their Euclidean values.
+The local Lorentzian action thus has the opposite coefficient signs:
+\[
+ S_L=\int\sqrt{-g}\,[C(R-2\Lambda)+\alpha W^2-\beta E_4]\,d^4x+S_m,
+ \quad C=\frac{r}{96\pi^2s},\quad
+ \alpha=\frac{r}{320\pi^2},\quad \beta=\frac{11r}{5760\pi^2}.
+\]
+Here $W$ is the Weyl tensor and $E_4$ is the Euler polynomial of
+Section 8. We take compactly supported variations in the interior.
+The Euler density has no bulk variation in four dimensions.
+The cosmological and matter terms are supplied separately.
+
+\paragraph{Homogeneous sector with a lapse.}
+Set $ds^2=-N(t)^2dt^2+a(t)^2h_k$ with spatial sectional curvature
+$k$, positive lapse and scale factor. Write $D_t=N^{-1}\partial_t$,
+$H=D_t a/a$, $u=D_t\phi$. Then
+$R=6(D_tH+2H^2+k/a^2)$ and $W=0$. The first variation of $W^2$
+vanishes here even under unrestricted variations. After dropping a
+total derivative, the Lagrangian per comoving volume with a canonical
+scalar is
+\[
+ {\cal L}=C(-6a\dot a^2/N+6kNa-2\Lambda Na^3)
+ + Na^3(u^2/2-V(\phi)).
+\]
+Define $E_q=\partial_q{\cal L}-\partial_t\partial_{\dot q}{\cal L}$.
+Vary $N,a,\phi$ before any gauge choice. With
+$\rho=u^2/2+V$, $p=u^2/2-V$, division by $a^3,3Na^2,Na^3$
+respectively gives the equations
+\begin{align*}
+ 3(H^2+k/a^2)&=\Lambda+\rho/(2C),\\
+ 2D_tH+3H^2+k/a^2&=\Lambda-p/(2C),\\
+ D_t u+3Hu+V'&=0 .
+\end{align*}
+The off-shell identity
+$\dot a E_a+\dot\phi E_\phi-N\dot E_N=0$
+follows by substituting the variations
+$(\delta a,\delta\phi,\delta N)=(\xi\dot a,\xi\dot\phi,\partial_t(\xi N))$
+and integrating by parts. Thus the two evolution equations propagate
+the initial constraint even at $H=0$. This is time reparametrization
+within the ansatz, not a quantum foliation identity.
+
+For a local analytic example take $k=N=1$, zero matter,
+$\Lambda=3h^2$, $h>0$. Continuing the round Euclidean cap at its
+equator by $\tau_E=it$ sends $a_E=\cos(h\tau_E)/h$ to
+$a=\cosh(ht)/h$. Both $\dot a^2+1=h^2a^2$ and $\ddot a=h^2a$
+hold including the turning point. This example uses a local cap,
+not a continuation of the periodic time identification of Section 7.
+
+\paragraph{A sector invisible on the homogeneous background.}
+To test the sign of the fourth-order term, set $\Lambda=0$ and
+perturb flat space by a transverse traceless spatial tensor $h_{ij}$.
+With $\Box=-\partial_t^2+\nabla^2$, linearized Ricci is
+$-\Box h_{ij}/2$ and linearized scalar curvature vanishes.
+Using $W^2=E_4+2|\mathrm{Ric}|^2-2R^2/3$ and integrating by parts,
+the quadratic action is
+\[
+ S^{(2)}=\int d^4x\left[\frac C4 h_{ij}\Box h_{ij}
+                  +\frac\alpha2(\Box h_{ij})^2\right].
+\]
+The first term also follows from the Einstein variation using
+$\delta g^{ij}=-h_{ij}$ at flat space and the quadratic Taylor factor.
+For $z=\omega^2-|\mathbf p|^2$ the inverse kernel up to normalization is
+\[
+ \frac{1}{Cz+2\alpha z^2}=\frac1C
+ \left(\frac1z-\frac1{z-z_*}\right),\qquad
+ z_*=-\frac{C}{2\alpha}=-\frac5{3s}.
+\]
+Treated as an exact polynomial this has a negative mass-squared pole
+with opposite residue, a familiar hazard of quadratic gravity
+\cite{quad}. But $|sz_*|=5/3$ lies outside $|sz|\ll1$.
+The finite truncation cannot diagnose the full propagator there.
+No claim of physical instability or unitarity of the full theory follows.
+
+\section{A profile comparison at fixed Einstein coefficient}
+For $P(u)=a+bu+cu^2$ consider $P(u)e^{-u}$. Preserving the
+zero first moment and the integral $1/2$ of Section 2 requires
+$a+2b+6c=0$ and $a+b+2c=1/2$. Since the constant heat
+coefficient is multiplied by $P(0)$, also impose $a=0$.
+The unique solution within this degree bound gives
+\[
+ g(u)=\tfrac12 u(3-u)e^{-u}.
+\]
+Indeed for a positive elliptic square with differentiable heat expansion,
+\[
+ \tau(g(sL))=-\tfrac32sH'(s)-\tfrac12s^2H''(s)
+             =\frac{A_2}{2s}-\frac32sA_6+O(s^2).
+\]
+On $s^j$ the multiplier is $-j(j+2)/2$, annihilating $j=-2,0$.
+Thus the same leading gravitational term survives and the entire
+$A_4$ contribution disappears, including its tensor correction. On the
+unit four-sphere the residual after adding $1/(3s)$ now tends to zero
+instead of $11/90$. The mass shift of Section 6 still changes $A_2$.
+This profile also removes any desired gauge kinetics carried solely
+by $A_4$ of the same spectral trace. It changes sign for $u>3$.
+We retain $f$ as the baseline. The comparison is neither a dynamical
+selection principle nor a proof that higher orders introduce no poles.
+
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
@@ -474,5 +578,7 @@ Robertson--Walker metrics, \href{https://arxiv.org/abs/1105.4637}{arXiv:1105.463
 \bibitem{sphere} R. Camporesi and A. Higuchi, On the eigenfunctions of the Dirac
 operator on spheres and real hyperbolic spaces,
 \href{https://arxiv.org/abs/gr-qc/9505009}{arXiv:gr-qc/9505009}.
+\bibitem{quad} A. Salvio, Quadratic Gravity,
+\href{https://arxiv.org/abs/1804.09944}{arXiv:1804.09944}.
 \end{thebibliography}
 \end{document}

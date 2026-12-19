@@ -1,12 +1,25 @@
-# UCSH 4.2 · Spectral geometry on moving slices
+# UCSH 4.3 · Lorentzian dynamics and spectral filters
 
-**When does a positive Wick–Krein square reproduce the gravitational term of a spin Dirac operator?** On the closed warped products studied here, the integrated second heat coefficients agree exactly when the scale factor is constant.
+**What survives a Lorentzian continuation of the local geometric action?** The homogeneous lapse constraint propagates through a turning point. A tensor perturbation exposes a second pole of the fourth-order truncation outside its low-energy regime.
 
-[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/DYNAMICS_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
+[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/LORENTZIAN_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## What changed in 4.2
+## New in 4.3
+
+Sections 9–10 use an explicit continuation prescription for local coefficients through fourth order, with massless geometric copies. The full Lorentzian spectral trace is not constructed.
+
+| Test | Result | Limitation |
+|---|---|---|
+| Lapse, scale factor and scalar variation | Friedmann equations and an off-shell identity without division by H | Homogeneous time reparametrizations only |
+| Euclidean cap to closed de Sitter | Constraint and acceleration hold even at the turning point | Cosmological constant supplied |
+| Tensor perturbation of Minkowski space | Opposite-residue pole at $sz=-5/3$ | Outside the controlled derivative expansion |
+| Alternative filter $g(u)=u(3-u)e^{-u}/2$ | Keeps the Einstein term and removes the entire fourth coefficient | Also removes gauge terms sourced only by that coefficient |
+
+The original filter remains the baseline. See [derivation and sphere experiment in Russian](docs/LORENTZIAN_RU.md) and [symbolic tests](verify_lorentzian.py). The next physical test is the full tensor form factor near the apparent extra pole.
+
+## Geometric baseline from 4.2
 
 For a Riemannian metric $g=dt^2+a(t)^2h$ on a circle times a closed spin three-manifold, put $H=a'/a$. The symmetrized square $L_s$ loses a derivative term retained by the geometric square $L_g$. With rank-four spinors and the trace normalization of the paper,
 
@@ -53,20 +66,21 @@ lake exe cache get Mathlib/Algebra/Ring/Basic.lean Mathlib/Tactic/Abel.lean
 sh verify.sh --mathlib
 ~~~
 
-If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the six Mathlib lemmas.
+If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the seven Mathlib lemmas.
 
 Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manuscript.tex**.
 
 ## Verification record
 
-| Module | Checked in 4.2 | What the check covers |
+| Module | Checked in 4.3 | What the check covers |
 |---|---:|---|
-| [Lean core](UCSHTheoryProofs.lean) | 14 lemmas | Split maps, charge sums and integer coefficient arithmetic |
-| [Lean + Mathlib](UCSHOperators.lean) | 6 lemmas | Noncommuting products, square comparison, chirality and mass |
+| [Lean core](UCSHTheoryProofs.lean) | 16 lemmas | Split maps, charge sums and integer coefficient arithmetic |
+| [Lean + Mathlib](UCSHOperators.lean) | 7 lemmas | Noncommuting products, square comparison, chirality and mass |
 | [Z3](verify_ucsh_z3_proofs.py) | 11 queries | 8 UNSAT and 3 expected SAT witnesses |
 | [Flat model](verify_ucsh_theory.py) | 7 tests | 625 matrix blocks, moments and conditional estimates |
 | [Static product](verify_curvature.py) | 3 tests | Two spin structures, filters and mass sensitivity |
 | [Moving product](verify_dynamic.py) | 3 tests | Time-dependent spectrum, four-sphere and internal matrix |
+| [Lorentzian sector](verify_lorentzian.py) | 6 tests | Lapse, de Sitter, tensor contraction, pole, filter moments and sphere sum |
 
 The Lean modules imported successfully without sorryAx. They do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
@@ -76,9 +90,10 @@ The Lean modules imported successfully without sorryAx. They do not formalize th
 2. Sections 3–5 distinguish algebraic consequences from possible physical interpretations. The inflation parameter, unification scales and electromagnetic shift are inputs.
 3. [Section 6 in Russian](docs/CURVATURE_RU.md) explains the static control experiment.
 4. [Sections 7–8 in Russian](docs/DYNAMICS_RU.md) explain the dynamic discrepancy and the subtraction prescription.
+5. [Sections 9–10 in Russian](docs/LORENTZIAN_RU.md) describe the local continuation, tensor test and profile tradeoff.
 
-Next tests should address general anisotropic slices, spacetime-dependent masses and a Lorentzian variational principle. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
+Open problems include general anisotropic slices, spacetime-dependent masses and continuation beyond the local expansion. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
 
-[Version 3 archive](https://github.com/Homiakus/UCSH_Theory/tree/c8bb6b9e76c2ec40820b4ac21545b743dd9de4a8) · [Version 4.1 baseline](https://github.com/Homiakus/UCSH_Theory/tree/1a44f6e027778de8bfe82754ae8f0fb5906ec620) · [License](LICENSE)
+[Version 3 archive](https://github.com/Homiakus/UCSH_Theory/tree/c8bb6b9e76c2ec40820b4ac21545b743dd9de4a8) · [Version 4.2 baseline](https://github.com/Homiakus/UCSH_Theory/tree/112e80893314e8dfc21a6b7ab7012b880b5468c5) · [Version 4.1 baseline](https://github.com/Homiakus/UCSH_Theory/tree/1a44f6e027778de8bfe82754ae8f0fb5906ec620) · [License](LICENSE)
 
 The two monographs under docs/monographs preserve historical proposals. See the audit before citing them.

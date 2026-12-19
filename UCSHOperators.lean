@@ -50,4 +50,8 @@ theorem internal_mass (d chir m : A)
     abel
   rw [geometric_square, sq, anti, add_zero]
 
+-- Cleared-denominator numerator of the partial fraction decomposition.
+theorem residue_numerator (z pole : A) :
+    (z - pole) - z = -pole := by abel
+
 end UCSHOperators

@@ -1,6 +1,6 @@
 import Lean
 
-/- UCSH 4.2. Algebraic lemmas only. No spectral or physical postulates. -/
+/- UCSH 4.3. Algebraic lemmas only. No spectral or physical postulates. -/
 namespace UCSHTheory
 
 -- Reconstruct a state from a split surjection and its complementary part.
@@ -116,5 +116,18 @@ theorem fourth_decomposition (scalarSq ricSq riemSq : Int) :
     3*(5*scalarSq - 8*ricSq - 7*riemSq) =
     33*(riemSq - 4*ricSq + scalarSq) -
     18*(3*riemSq - 6*ricSq + scalarSq) := by omega
+
+-- Coefficients of twice the quadratic polynomial. The moment equations
+-- use factorial integrals as inputs, not a formalization of integration.
+theorem quadratic_profile_iff (a b c : Int) :
+    (a + 2*b + 6*c = 0 ∧ a + b + 2*c = 1 ∧ a = 0) ↔
+    (a = 0 ∧ b = 3 ∧ c = -1) := by omega
+
+-- Twice the heat multiplier on the four powers from A0 to A6.
+def profileMultiplier (j : Int) : Int := -(j*(j+2))
+
+theorem profile_orders :
+    profileMultiplier (-2) = 0 ∧ profileMultiplier (-1) = 1 ∧
+    profileMultiplier 0 = 0 ∧ profileMultiplier 1 = -3 := by decide
 
 end UCSHTheory
