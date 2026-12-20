@@ -1,12 +1,25 @@
-# UCSH 4.7 · Boundary realization and a non-Abelian vertex
+# UCSH 4.8 · Four-boson scattering and the forward sign test
 
-**What produces the continuum?** A free field on an auxiliary half-line gives the square-root response at its boundary. A family of Robin conditions preserves the low-momentum slope. In the gauge sector, varying the nonlocal operator is essential to the three-point Ward identity.
+**The minimal SU(2) continuation passes the tree Ward test but fails a necessary forward positivity test under the assumptions in Section 18.** The failure persists on either lip of the continuum cut. Passing regression tests reproduce this obstruction.
 
-[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/EXTENSION_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
+[Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/SCATTERING_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## New in 4.7
+## New in 4.8
+
+[Sections 17–18 in Russian](docs/SCATTERING_RU.md) · [Scattering kernel](scattering.py) · [Seven checks](verify_scattering.py) · [Version 4.7](https://github.com/Homiakus/UCSH_Theory/tree/cc0d1f2b8b604c155c9f2b693289fdfa7fc01469)
+
+| Test | Result |
+|---|---|
+| Contact vertex | Four terms from the field strengths and the first two operator variations agree with an independent projected action calculation |
+| Contact plus three exchange channels | Maximum Ward residual 1.60e−14 over 96 seeded longitudinal replacements |
+| Forward elastic polarizations | Opposite absorptive signs above threshold except at the isolated zero u = 4 |
+| Scope | Massless colored asymptotic states, common continuation and no other contributions at the same order |
+
+At u = 1.44 the two reduced imaginary parts on one lip are +0.27169790 and −1.50755672. A common sign flip cannot restore positivity. The result concerns the minimal gauge interaction. It does not exclude all continuum models. The next test needs explicit continuum interactions and an independent sum over intermediate states.
+
+## Boundary construction in 4.7
 
 [Sections 15–16 in Russian](docs/EXTENSION_RU.md) · [Eight tests](verify_extension.py) · [Version 4.6](https://github.com/Homiakus/UCSH_Theory/tree/2a558dbba39fc33961deccfd2e8f595ea4f62371)
 
@@ -124,16 +137,16 @@ lake exe cache get Mathlib/Algebra/Ring/Basic.lean Mathlib/Tactic/Abel.lean
 sh verify.sh --mathlib
 ~~~
 
-If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the thirteen Mathlib lemmas.
+If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the fifteen Mathlib lemmas.
 
 Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manuscript.tex**.
 
 ## Verification record
 
-| Module | Checked in 4.7 | What the check covers |
+| Module | Checked in 4.8 | What the check covers |
 |---|---:|---|
-| [Lean core](UCSHTheoryProofs.lean) | 25 lemmas | Split maps, charge sums and integer coefficient arithmetic |
-| [Lean + Mathlib](UCSHOperators.lean) | 13 lemmas | Noncommuting products, square comparison, chirality and mass |
+| [Lean core](UCSHTheoryProofs.lean) | 26 lemmas | Split maps, charge sums and integer coefficient arithmetic |
+| [Lean + Mathlib](UCSHOperators.lean) | 15 lemmas | Noncommuting products, square comparison, chirality and mass |
 | [Z3](verify_ucsh_z3_proofs.py) | 11 queries | 8 UNSAT and 3 expected SAT witnesses |
 | [Flat model](verify_ucsh_theory.py) | 7 tests | 625 matrix blocks, moments and conditional estimates |
 | [Static product](verify_curvature.py) | 3 tests | Two spin structures, filters and mass sensitivity |
@@ -143,6 +156,7 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [Tensor obstruction](verify_obstruction.py) | 7 tests | Complex disks, mass shifts, signed profiles, sum rule and continuum |
 | [Covariant model](verify_covariant.py) | 9 tests | Projectors, conserved sources, cut density, vertices and deformation poles |
 | [Boundary and gauge](verify_extension.py) | 8 tests | Half-line discretization, density, slope, gap, Ward contractions and SU(2) action |
+| [Four-point scattering](verify_scattering.py) | 7 tests | Contact extraction, Ward identity, permutation and forward limits |
 
 The Lean modules imported successfully without sorryAx. They do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
@@ -157,6 +171,7 @@ The Lean modules imported successfully without sorryAx. They do not formalize th
 7. [Section 12 in Russian](docs/OBSTRUCTION_RU.md) covers the sum rule, real-axis repair, complex obstruction and positive continuum.
 8. [Sections 13–14 in Russian](docs/COVARIANT_RU.md) cover the independent action, physical polarizations and sensitivity to local terms.
 9. [Sections 15–16 in Russian](docs/EXTENSION_RU.md) explain the Robin family and off-shell cubic vertex.
+10. [Sections 17–18 in Russian](docs/SCATTERING_RU.md) explain the four-point amplitude and conditional failure of forward positivity.
 
 Open problems include general anisotropic slices, spacetime-dependent masses and continuation beyond the local expansion. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
 

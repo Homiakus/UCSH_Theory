@@ -101,4 +101,16 @@ theorem robin_rationalization (k a : A) (comm : k*a = a*k) :
   simp only [mul_add, sub_mul, comm]
   abel
 
+-- A transverse exchange cancels a contracted contact contribution
+-- if the propagator G inverts the quadratic kernel M on the current j.
+theorem exchange_on_current (v m g j : A) (h : m*(g*j) = j) :
+    -(v*j) + (v*m)*(g*j) = 0 := by
+  rw [mul_assoc v m, h]
+  abel
+
+-- Difference identity for a pair of resolvents.
+theorem resolvent_difference (a b x y : A)
+    (ha : a*x = 1) (hb : y*b = 1) : a-b = a*(y-x)*b := by
+  rw [mul_sub, sub_mul, ha, one_mul, mul_assoc, hb, mul_one]
+
 end UCSHOperators

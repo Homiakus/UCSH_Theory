@@ -5,9 +5,9 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.7: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.8: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
-\date{December 19, 2026}
+\date{December 20, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -16,7 +16,7 @@ square and a positive symmetrized square in a semifinite factor.
 Its finite-trace spectral windows have infinite ordinary rank. We give
 an exact heat-trace example, a conditional decomposition of sectors,
 and tests that distinguish algebraic identities from physical predictions.
-On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. A separate covariant action reproduces the free continuum kernels and passes a conserved-source test but is sensitive to local deformations. A half-line representation supplies a positive family of free responses. We also derive a non-Abelian cubic vertex and its off-shell contraction. The model does not establish a unification of gravity and matter.
+On static products we isolate the scalar curvature term and show how a constant mass shift restores a volume contribution. On moving slices the symmetrized and geometric squares differ at second heat order. We derive the leading Euclidean metric variation for the geometric choice after a specified mass subtraction. A conditional Lorentzian continuation tests the lapse constraint and tensor sector. A second filter preserves the Einstein term but removes the fourth heat coefficient. At quadratic field order on flat space we count the real zeros of the tensor and gauge responses for both profiles without truncating momentum powers. We derive a tensor sum rule for signed heat profiles and test a local repair against complex zeros. A separate covariant action reproduces the free continuum kernels and passes a conserved-source test but is sensitive to local deformations. A half-line representation supplies a positive family of free responses. We also derive a non-Abelian cubic vertex and its off-shell contraction. The four-boson tree kernel obeys longitudinal cancellation but its minimal continuation fails a conditional forward sign test. The model does not establish a unification of gravity and matter.
 This revision supersedes the theorem claims of UCSH 3.0.
 \end{abstract}
 
@@ -1127,6 +1127,141 @@ omitting the variation gives $-4(Q_2-Q_3)$.
 This tree identity holds for the Robin family as well. It does not
 constrain every transverse vertex, determine gravitational vertices,
 or replace quantum Slavnov--Taylor identities.
+
+\section{Four gauge bosons at tree level}
+Use the flat adjoint rough Laplacian of Section 16, no other
+interactions, and $Q(x)=(1+x/b)^{-1/2}$ with $b=5/3$.
+All four momenta are incoming. Contract complex Euclidean vectors
+bilinearly, with time component $iE$ after continuation. The physical
+cut is approached from a common analytic side. We strip $g^2$ and
+a common external phase. This is a reduced gauge-sector coefficient,
+not an inclusive cross section.
+
+\paragraph{Quartic contact rule.}
+Write $F=F_1+gF_2$ and $-sD^2=Z_0+gZ_1+g^2Z_2$.
+For waves $(p_i,a_i,c_i)$ with Lie algebra color $c_i$,
+$F_{1,i}=i(p_i\wedge a_i)c_i$ and the ordered term in $F_2$
+is $(a_i\wedge a_j)[c_i,c_j]/2$ (sum over both orders).
+Acting on momentum $r$, the insertions shift it by the momenta
+of their indices and have coefficients
+\begin{align*}
+ Z_{1,i}(r)&=-is(2r+p_i)\cdot a_i\,\mathrm{ad}_{c_i},\\
+ Z_{2,ij}(r)&=-s(a_i\cdot a_j)\mathrm{ad}_{c_i}\mathrm{ad}_{c_j}.
+\end{align*}
+Put $Q_0=Q(Z_0)$. In the free momentum basis with $x_i=sp_i^2$
+(now indexing operator modes), the coefficients of $g,g^2$ are
+\begin{align*}
+ (Q_1)_{ij}&=Q^{[1]}(x_i,x_j)(Z_1)_{ij},\\
+ (Q_2)_{ij}&=Q^{[1]}(x_i,x_j)(Z_2)_{ij}
+ +\sum_k Q^{[2]}(x_i,x_k,x_j)(Z_1)_{ik}(Z_1)_{kj}.
+\end{align*}
+These formulas follow by expanding the resolvent in the contour
+functional calculus on the finite set of momenta visited at this order.
+For $r_i=\sqrt{1+x_i/b}$ rationalization gives
+\[
+ Q^{[2]}(x_1,x_2,x_3)=
+ \frac{r_1+r_2+r_3}{b^2r_1r_2r_3(r_1+r_2)(r_2+r_3)(r_3+r_1)} .
+\]
+It tends to $Q''(x)/2$ at equal arguments away from the branch point.
+With the half-contraction of Section 16 and momentum conservation,
+the contact vertex is the coefficient of four distinct waves in
+\[
+ \tfrac12(F_2,Q_0F_2)+(F_2,Q_1F_1)+\tfrac12(F_1,Q_2F_1).
+\]
+Here the pairing includes color and integration. Each ordered
+assignment of four labels occurs once in the coefficient extraction.
+
+\paragraph{Exchange and Ward identity.}
+Define the vector $J_{ij}$ by evaluating Section 16 on legs $i,j$
+and a third wave of momentum $-q=-p_i-p_j$ with variable polarization.
+For each unordered partition $(ij|kl)$ the contribution added to
+the contact coefficient is
+\[
+ \langle[c_i,c_j],[c_k,c_l]\rangle\,
+ \frac{J_{ij}\cdot J_{kl}+(\xi-1)
+ (J_{ij}\cdot q)(J_{kl}\cdot q)/q^2}{q^2 Q(sq^2)} .
+\]
+The sign combines the minus from eliminating an internal field with
+$i^2$ from two cubic vertices. For on-shell transverse external waves,
+$q\cdot J_{ij}=0$ by Section 16. Use nonsingular channels or remove
+identically zero color factors before taking limits.
+
+For clarity, let $M,V_3,V_4$ denote the full action derivatives
+including color and Fourier factors, $R$ the linear gauge transformation
+for a fixed gauge parameter and $T A$ its field-dependent part.
+Differentiating $S'[A](R+TA)=0$ twice gives
+$V_3(R,a,b)=-M(Ta,b)-M(a,Tb)$. Three derivatives give
+$V_4(R,a,b,c)=-\sum_{\rm cyc}V_3(Ta,b,c)$.
+On shell, contracting the exchange $-V_3 M^{-1}V_3$ with $R$
+therefore restores the opposite cyclic sum since the other current
+is transverse. This proves the tree contraction for the complete
+coefficient. It does not constrain its absorptive sign.
+
+\section{Forward polarization sign test}
+Consider a fixed SU(2) color basis with $[e_1,e_2]=e_3$ of unit norm.
+Take incoming colors $e_1,e_2$ and the same outgoing colors in the
+same order. The forward momenta are $p_1=(iE,0,0,E)$,
+$p_2=(iE,0,0,-E)$, $p_3=-p_1$, $p_4=-p_2$. Let $u=4sE^2/b$.
+The zero-transfer exchange vanishes identically by its color factor
+before taking the forward limit. Choose real unit transverse
+polarizations either all parallel or with the two beams orthogonal,
+each outgoing leg repeating its incoming polarization.
+
+\begin{prop}
+For the specified minimal action and stripping convention,
+\begin{align*}
+ {\cal T}_{\parallel}&=(1-u/4)^2\sqrt{1-u}+(1+u/4)^2\sqrt{1+u},\\
+ {\cal T}_{\perp}&=(1-u)^{-1/2}+(1+u)^{-1/2}.
+\end{align*}
+For $u>1$, $u\ne4$, their upper-lip imaginary parts have strictly
+negative product, and so do their lower-lip imaginary parts.
+\end{prop}
+\begin{proof}
+All external polarization vectors are orthogonal to all momenta.
+The insertions $Z_1$ on internal sums thus vanish. In the parallel
+case $F_2=0$. In the $Z_2$ contact term only pairs of distinct
+colors in the two linear field strengths can contribute, since
+same-color opposite momenta give zero contraction. Summing the
+remaining contractions cancels by $p_1+p_3=p_2+p_4=0$.
+The parallel current for a pair is
+$(p_j-p_i)[1+s(p_i\cdot p_j)/(2b)]$ by $Q'(0)=-1/(2b)$.
+The two nonzero channel color factors are $+1,-1$; including
+the momentum contractions divided by $q^2$ gives $+1$ in both.
+For orthogonal beams the two currents vanish in each contributing
+channel. The $Z_2$ term also vanishes: an equal-polarization pair
+leaves opposite momenta in the two linear strengths. The two
+$F_2$ pairings give $Q(-bu)+Q(bu)$. These evaluations give the
+displayed formulas and both tend to two at $u=0$.
+On the lip $1-u+i0$, the respective imaginary parts are
+$(1-u/4)^2\sqrt{u-1}$ and $-1/\sqrt{u-1}$.
+Their product is $-(1-u/4)^2$. The other lip reverses both signs.
+\end{proof}
+
+\paragraph{What this rules out.}
+Assume these transverse colored waves are positive-norm asymptotic
+states, the two amplitudes share a real normalization after the usual
+overall phase is removed, and this analytic continuation exhausts the
+leading absorptive term. With $S=1+iT$, unitarity implies
+$2\Im T_{ii}=\sum_n |T_{ni}|^2$ with positive phase space.
+At order $g^2$ the right hand side would be a sum of squares of
+order-$g$ transitions, including any continuum. No common overall
+sign can make both diagonal entries nonnegative. Thus this minimal
+prescription fails a necessary forward test. This is not a full
+loop computation. Extra interactions contributing at the same order,
+different physical states or a different continuation require a new
+calculation. Free spectral positivity alone did not guarantee the sign.
+
+\paragraph{Reproducible controls.}
+The code checks all four longitudinal replacements in 24 seeded
+events, permutations, gauge parameter dependence, both lips, and
+a missing-contact negative control. A separate projected SU(2)
+action uses external momenta $e_1,e_2,e_3,-e_1-e_2-e_3$ in Euclidean
+momentum space, with both signs and intermediate pair sums.
+It diagonalizes the covariant Laplacian directly. Sign polarization
+over four wave amplitudes extracts the mixed coefficient, dividing
+by two for the opposite momentum quartet. Two step sizes cancel
+the leading finite-step error. This is a numerical cross-check of
+the contact vertex, independent of the divided-difference evaluator.
 
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.

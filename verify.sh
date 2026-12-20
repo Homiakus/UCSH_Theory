@@ -11,6 +11,7 @@ python3 verify_form_factors.py
 python3 verify_obstruction.py
 python3 verify_covariant.py
 python3 verify_extension.py
+OPENBLAS_NUM_THREADS=1 python3 verify_scattering.py
 python3 verify_ucsh_z3_proofs.py
 lean --version
 lean -o "$tmp/UCSHTheoryProofs.olean" UCSHTheoryProofs.lean
