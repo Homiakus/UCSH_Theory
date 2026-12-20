@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript or formal verification suite, please cite it as below."
 type: software
-title: "UCSH 4.9: A semifinite Wick-Krein model and the limits of its physical interpretation"
-version: "4.9.0"
+title: "UCSH 5.0: A semifinite Wick-Krein model and the limits of its physical interpretation"
+version: "5.0.0"
 date-released: "2026-12-20"
 repository-code: "https://github.com/Homiakus/UCSH_Theory"
 license: CC-BY-4.0

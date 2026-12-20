@@ -1,4 +1,4 @@
-# UCSH 4.9 · Forward polarization and independent channels
+# UCSH 5.0 · Coupled discrete modes and a continuum
 
 **The minimal SU(2) continuation passes the tree Ward test but fails a necessary forward positivity test under the assumptions in Section 18.** The failure persists on either lip of the continuum cut. Passing regression tests reproduce this obstruction.
 
@@ -6,7 +6,13 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## New in 4.9
+## New in 5.0
+
+[Section 20 in Russian](docs/MIXING_RU.md) · [Response model](mixing.py) · [Seven tests](verify_mixing.py)
+
+A quadratic model couples two discrete modes to two continuum species. Its forward optical identity holds across the open cut. Two simple poles below threshold have positive semidefinite spectral weights. This model replaces the reduced response. Matching it to the SU(2) action remains open.
+
+## Independent channels in 4.9
 
 [Proof inventory in Russian](docs/PROOF_STATUS_RU.md) · [Forward block tests](verify_continuum.py) · [Version 4.8](https://github.com/Homiakus/UCSH_Theory/tree/bf46cd27d54d80379c29cf58dcbdb4a49138c3b8)
 
@@ -143,13 +149,13 @@ lake exe cache get Mathlib/Algebra/Ring/Basic.lean Mathlib/Tactic/Abel.lean
 sh verify.sh --mathlib
 ~~~
 
-If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the fifteen Mathlib lemmas.
+If Mathlib is already built, set UCSH_MATHLIB_PATH to the colon-separated Lean library directories for Mathlib and its dependencies. The recorded run used this route. The script compiles both modules in a temporary directory, imports them again and reports axiom dependencies. The first command sequence alone omits the seventeen Mathlib lemmas.
 
 Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manuscript.tex**.
 
 ## Verification record
 
-| Module | Checked in 4.9 | What the check covers |
+| Module | Recorded checks | What the check covers |
 |---|---:|---|
 | [Lean core](UCSHTheoryProofs.lean) | 27 lemmas | Split maps, charge sums and integer coefficient arithmetic |
 | [Lean + Mathlib](UCSHOperators.lean) | 17 lemmas | Noncommuting products, square comparison, chirality, mass and additive cancellation |
@@ -164,8 +170,9 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [Boundary and gauge](verify_extension.py) | 8 tests | Half-line discretization, density, slope, gap, Ward contractions and SU(2) action |
 | [Four-point scattering](verify_scattering.py) | 7 tests | Contact extraction, Ward identity, permutation and forward limits |
 | [Continuum](verify_continuum.py) | 4 tests | Full fixed-color block, spectral integral, positivity threshold and optical defect |
+| [Mixed response](verify_mixing.py) | 7 tests | Direct discretization, rank, poles, transversality and optical identity |
 
-The Lean modules imported successfully without sorryAx. They do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
+The 5.0 Python and Z3 checks passed. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
 ## Reading order and open questions
 
@@ -180,6 +187,7 @@ The Lean modules imported successfully without sorryAx. They do not formalize th
 9. [Sections 15–16 in Russian](docs/EXTENSION_RU.md) explain the Robin family and off-shell cubic vertex.
 10. [Sections 17–18 in Russian](docs/SCATTERING_RU.md) explain the four-point amplitude and conditional failure of forward positivity.
 11. [Section 19 and proof inventory](docs/PROOF_STATUS_RU.md) explain the independent-channel obstruction.
+12. [Section 20](docs/MIXING_RU.md) derives the coupled response and its spectral weights.
 
 Open problems include general anisotropic slices, spacetime-dependent masses and continuation beyond the local expansion. GFT emergence, a physical foliation Ward identity, dark matter abundance and unique generation counting remain conjectural.
 

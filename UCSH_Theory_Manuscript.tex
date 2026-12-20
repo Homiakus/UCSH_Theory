@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.9: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 5.0: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 20, 2026}
 \begin{document}
@@ -1325,6 +1325,75 @@ witness above uses the stated lip. Mixing, changes to old vertices
 or different asymptotic states require separate analysis. No bulk
 interaction or full scattering matrix has been constructed here.
 
+\section{A coupled response with a positive continuum}
+We now replace the reduced response rather than append a channel to
+the old amplitude. All variables are dimensionless. Take two discrete
+coordinates $x$, continuum coordinates $y(t)$ with two components,
+and an ordered polarization source $h$ with four components. Set
+\[
+ M=\begin{pmatrix}2&.3\\.3&3\end{pmatrix},\quad
+ C=\begin{pmatrix}.6&.2\\.1&.7\end{pmatrix},\quad
+ J=\binom{d^t}{w^t},\qquad \rho(t)=1/(\pi\sqrt{t-1}).
+\]
+For real $z<1$ the quadratic functional on real coordinates is
+\[
+ \tfrac12 x^t(M-zI)x-x^tJh+
+ \int_1^\infty \left[\tfrac12(t-z)y^ty-
+ \sqrt{\rho(t)}x^tCy\right]dt .
+\]
+Use the form domain $\int t|y|^2dt<\infty$. Cauchy--Schwarz bounds
+the coupling since $\int\rho(t)/t\,dt=1$. Completing the square
+at $z=0$ leaves $M-CC^t$ with diagonal $1.6,2.5$ and off-diagonal
+$.1$, hence the source-free static form is positive definite.
+Stationarity gives $y=\sqrt{\rho}C^tx/(t-z)$ and, by Section 19,
+\[
+ R(z)=[M-zI-CC^t/\sqrt{1-z}]^{-1},\quad x=RJh,\quad T=J^tRJ
+\]
+wherever the inverse exists. Continue from below threshold to
+$z=u+i0$, $u>1$. With $k=\sqrt{u-1}$ the inverse response has
+imaginary part $-CC^t/k$, negative definite since $\det C=.40$.
+Thus it is invertible on the open cut.
+
+\begin{prop}
+In the continuum normalization with measure $dt$, the on-shell
+map $V=\sqrt{2\pi\rho(u)}C^tRJ$ obeys
+$(T-T^\dagger)/i=V^\dagger V$ and has rank two.
+\end{prop}
+\begin{proof}
+The continuum source in the stationary equation is
+$\sqrt{\rho(t)}C^tRJh$. Its on-shell weight follows from
+$2\epsilon/((t-u)^2+\epsilon^2)\to2\pi\delta(t-u)$.
+Independently, subtracting inverse matrices gives
+$R-R^\dagger=2iR^\dagger CC^tR/k$. Multiply by $J^t,J$ and use
+$\pi\rho(u)=1/k$. Invertibility of $C,R$ preserves the rank of $J$.
+A single continuum species could give rank at most one at fixed energy.
+\end{proof}
+
+For ordered beams $p,q$ and polarizations $a,b$ the source rows
+can be realized with signature $(+---)$ as
+\[
+ (p\cdot b)(q\cdot a)/(p\cdot q)-a\cdot b,\qquad
+ -\det[p,q,a,b]/(p\cdot q).
+\]
+They vanish for $a=p$ or $b=q$ and reproduce $J$ for beams along
+opposite $z$ directions with the first along positive $z$.
+This checks linearized external transversality only. The model
+does not derive a non-Abelian action, impose crossing or match the
+minimal four-point kernel. Its positive cut cannot establish
+unitarity of the original theory. Isolated poles below threshold
+are outside this open-cut identity.
+
+\paragraph{Subthreshold check.}
+Writing $D=R^{-1}$, one has $D'(z)=-I-CC^t/(2(1-z)^{3/2})<0$
+for $z<1$. Both ordered eigenvalues strictly decrease from positive
+values at zero to minus infinity at threshold. For $l=\sqrt{1-z}$
+the determinant of $100lD$ has signs $+,-,-,+$ at
+$l=.19,.20,.37,.38$, respectively, by integer arithmetic.
+Hence the two crossings are distinct and exhaust the gap. There
+are no negative real poles. At each crossing $z_j$ with unit
+null vector $v$, the coefficient of $(z_j-z)^{-1}$ in $T$ is
+$J^tvv^tJ/(-v^tD'(z_j)v)$, positive semidefinite by the simple
+eigenvalue expansion. Numerically $z_j$ are about $.860391$ and $.961759$.
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
