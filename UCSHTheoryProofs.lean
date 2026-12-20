@@ -196,4 +196,19 @@ theorem gap_sign (massRoot robin : Int) :
 theorem opposite_sign_witness (a b : Int) (ha : 0 < a) (hb : 0 < b) :
     ¬ ((0 ≤ a ∧ 0 ≤ -b) ∨ (0 ≤ -a ∧ 0 ≤ b)) := by omega
 
+-- Integer coefficients after a common positive scaling of the two weights.
+theorem polarization_block_iff (a b : Int) :
+    (∀ x y : Int, 0 ≤ a*x*x + b*y*y) ↔ 0 ≤ a ∧ 0 ≤ b := by
+  constructor
+  · intro h
+    exact ⟨by simpa using h 1 0, by simpa using h 0 1⟩
+  · rintro ⟨ha, hb⟩ x y
+    have sq (z : Int) : 0 ≤ z*z := by
+      by_cases hz : 0 ≤ z
+      · exact Int.mul_nonneg hz hz
+      · have hn : 0 ≤ -z := by omega
+        simpa only [Int.neg_mul, Int.mul_neg, Int.neg_neg] using Int.mul_nonneg hn hn
+    rw [Int.mul_assoc, Int.mul_assoc b]
+    exact Int.add_nonneg (Int.mul_nonneg ha (sq x)) (Int.mul_nonneg hb (sq y))
+
 end UCSHTheory

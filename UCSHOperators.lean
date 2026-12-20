@@ -113,4 +113,13 @@ theorem resolvent_difference (a b x y : A)
     (ha : a*x = 1) (hb : y*b = 1) : a-b = a*(y-x)*b := by
   rw [mul_sub, sub_mul, ha, one_mul, mul_assoc, hb, mul_one]
 
+-- The new channel contributes the same term to both sides.
+theorem independent_cut_iff {G : Type*} [AddGroup G] (lhs rhs extra : G) :
+    lhs + extra = rhs + extra ↔ lhs = rhs :=
+  ⟨fun h => add_right_cancel h, fun h => congrArg (fun t => t + extra) h⟩
+
+theorem independent_defect {G : Type*} [AddCommGroup G] (lhs rhs extra : G) :
+    (lhs + extra) - (rhs + extra) = lhs - rhs := by
+  abel
+
 end UCSHOperators

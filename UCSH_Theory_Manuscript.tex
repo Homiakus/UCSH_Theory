@@ -5,7 +5,7 @@
 \newtheorem{prop}{Proposition}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\R}{\mathbb R}
-\title{UCSH 4.8: A semifinite Wick--Krein model and the limits of its physical interpretation}
+\title{UCSH 4.9: A semifinite Wick--Krein model and the limits of its physical interpretation}
 \author{Autonomous Mathematical Physics \& Spectrum Frontier Research Group}
 \date{December 20, 2026}
 \begin{document}
@@ -1262,6 +1262,68 @@ over four wave amplitudes extracts the mixed coefficient, dividing
 by two for the opposite momentum quartet. Two step sizes cancel
 the leading finite-step error. This is a numerical cross-check of
 the contact vertex, independent of the divided-difference evaluator.
+
+\section{Forward polarization block and independent channels}
+Retain the ordered colors of the previous section. Use the basis
+$(xx,xy,yx,yy)$ and set $d=(1,0,0,1)^t$, $w=(0,1,-1,0)^t$.
+Take the lip $1-u+i0$, $u>1$, and write $r=\sqrt{u-1}$.
+\begin{prop}
+In the reduced convention the absorptive block is
+\[
+ H_0=(T-T^\dagger)/(2i)=A dd^t-B ww^t,\qquad
+ A=(1-u/4)^2r,\quad B=1/r .
+\]
+Its eigenvalues are $2A,-2B,0,0$.
+\end{prop}
+\begin{proof}
+The crossed invariant gives real coefficients. The local insertion
+$Z_2$ uses only $Q'(0)$ and all $Z_1$ insertions vanish by transversality.
+The zero transfer exchange is absent by color. In the timelike
+exchange each current is proportional to the transverse scalar
+product $\delta_{ij}$, giving $d_{ij}d_{kl}$. The timelike contact
+pairs two transverse wedges,
+$\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}
+=\epsilon_{ij}\epsilon_{kl}$, giving $w_{ij}w_{kl}$.
+The diagonal evaluations above fix both coefficients. The real
+terms are symmetric by interchange of incoming and outgoing pairs
+and simultaneous momentum reversal. Finally $d^tw=0$ and both
+squared lengths are two.
+\end{proof}
+
+\paragraph{A reduced spectral extension.}
+For $\lambda\ge0$ take the dimensionless forward kernel
+\[
+ \Delta T(z)=\lambda ww^t\int_1^\infty
+ \frac{dt}{\pi\sqrt{t-1}(t-z)},\qquad z\notin[1,\infty).
+\]
+With $t=1+x^2$ the integral equals $(1-z)^{-1/2}$, first for real
+$z<1$ and then by analyticity. Here the added positive cut uses
+$z=u+i0$, explicitly the opposite prescription to the minimal
+$1-u+i0$. This is a diagnostic at the level of absorptive data,
+not a common causal continuation of the two kernels. Equivalently
+one can use $-\Delta T$ on the original lip. The intended addition
+is $\Delta H=\lambda Bww^t$. Thus $H_0+\Delta H$ is positive
+semidefinite exactly for $\lambda\ge1$, including at $u=4$.
+
+\begin{prop}
+An independent channel obeying its own leading optical identity
+cannot repair a nonzero leading optical defect.
+\end{prop}
+\begin{proof}
+Let $G_0$ be the original positive semidefinite Gram matrix of
+transitions. Suppose the old transitions are unchanged, new final
+states are orthogonal to them, and the added transition map $V$
+satisfies $V^\dagger V=2\Delta H$. Then
+\[
+ 2(H_0+\Delta H)-(G_0+V^\dagger V)=2H_0-G_0 .
+\]
+For the example take $V=\sqrt{2\lambda B}\,w^t$.
+Contracting the defect with $w$ gives $-8B-w^tG_0w<0$.
+\end{proof}
+The cancellation works for either sign convention. The strict
+witness above uses the stated lip. Mixing, changes to old vertices
+or different asymptotic states require separate analysis. No bulk
+interaction or full scattering matrix has been constructed here.
 
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
