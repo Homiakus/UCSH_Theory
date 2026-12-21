@@ -1,4 +1,4 @@
-# UCSH 5.3 · Coupled 4×4 unitary (gluon + continuum) S-matrix
+# UCSH 5.4 · Källén–Lehmann causality and Lee–Wick boundary
 
 **The minimal SU(2) continuation passes the tree Ward test but fails a necessary forward positivity test under the assumptions in Section 18.** The failure persists on either lip of the continuum cut. Passing regression tests reproduce this obstruction.
 
@@ -6,15 +6,16 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## New in 5.1–5.3
+## New in 5.1–5.4
 
-[Section 21 in Russian](docs/GAUGE_MIXING_RU.md) · [SU(2) gauge extension](gauge_mixing.py) · [Eight tests](verify_gauge_mixing.py) · [Unitarity bounds](unitarity_bounds.py) · [Five tests](verify_unitarity_bounds.py) · [4×4 S-matrix](multichannel_smatrix.py) · [Five tests](verify_multichannel_smatrix.py)
+[Section 21 in Russian](docs/GAUGE_MIXING_RU.md) · [SU(2) gauge extension](gauge_mixing.py) · [Eight tests](verify_gauge_mixing.py) · [Unitarity bounds](unitarity_bounds.py) · [Five tests](verify_unitarity_bounds.py) · [4×4 S-matrix](multichannel_smatrix.py) · [Five tests](verify_multichannel_smatrix.py) · [Causality & Källén–Lehmann](spectral_causality.py) · [Five tests](verify_spectral_causality.py)
 
 - **Color-singlet ($I=0$) and quintet ($I=2$) channels** built from $F\cdot F$ and $F\cdot\tilde F$ satisfy all 24 permutations, crossing, Ward identities (max residual `5.46e-15` over 48 random SU(2) events), and a positive rank-2 forward cut $(T-T^\dagger)/i=V^\dagger V\succeq0$.
 - **Color-adjoint ($I=1$) 2-form channel** ($B,\tilde B$) satisfies Ward (`0.000e+00`) and all 24 permutations, and reproduces opposite Minkowski/Krein signs (`±1.592057`) between electric ($d$) and magnetic ($w$) polarizations.
 - **Exact threshold bound for §18 + §20:** $\lim_{u\to1^+}(u-1)\alpha_{\mathrm{crit}}(u)=8(CC^T)_{22}=4.0000$ (numerically `4.0062` at `u=1.0001`). No finite coupling cancels the threshold singularity of §18.
 - **Exact continuum $S$-matrix unitarity:** $S_{\mathrm{cont}}(u)=I_2+\frac{2i}{\sqrt{u-1}}C^TR(u+i0)C$ obeys $S_{\mathrm{cont}}^\dagger S_{\mathrm{cont}}=I_2$ and the matrix Argand circle $\operatorname{Im}a=a^\dagger a$ across $u\in[1.0001,10^4]$; external tree EFT amplitude hits $\|T\|=1$ at $u_*\approx1.5206$, and $K$-matrix dressing restores elastic unitarity uniformly.
 - **Coupled 4×4 gluon + continuum $S$-matrix (5.3):** combining both sectors into $R_{\mathrm{full}}(z)=[M-zI-CC^T/\sqrt{1-z}-i\frac{z^2}{4}\rho I]^{-1}$ gives a symmetric, strictly unitary $2\times2$ elastic block for $0<u<1$ and $4\times4$ unitary $S$-matrix for $u>1$ ($I_2-S_{gg}^\dagger S_{gg}=S_{cg}^\dagger S_{cg}\succeq0$, peak $P_{g\to c}\approx0.1273$ at $u=2$). The two subthreshold poles move to physical Breit–Wigner resonances at $0.860392-0.000619i$ and $0.961759-0.000236i$.
+- **Källén–Lehmann causality & Lee–Wick audit (5.4):** the analytic Section 20 propagator $R(z)$ obeys the exact unsubtracted Källén–Lehmann representation and canonical sum rule $W_1+W_2+\int_1^\infty\rho_R(s)\,ds=I_2$ (error `9.24e-33` at 30 digits), with strictly negative Herglotz margin ($\operatorname{Im}D(z)<0$ for $\operatorname{Im}z>0$, zero physical-sheet ghosts). Replacing the off-shell non-analytic width of 5.3 with $\Sigma_g(z)=-\frac{\rho}{4\pi}z^2\ln(-z)$ restores Schwarz reflection and exact on-shell unitarity without negative-real tachyons, but produces two complex-conjugate Lee–Wick poles at $98.9441\pm56.6122i$ and $99.9662\pm56.4867i$ ($|z_{\mathrm{LW}}|\approx114$).
 
 ## New in 5.0
 
@@ -184,8 +185,9 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [SU(2) gauge extension](verify_gauge_mixing.py) | 8 tests | $I=0,1,2$ Ward/crossing/permutations, Krein sign, threshold divergence |
 | [Continuum S-matrix](verify_unitarity_bounds.py) | 5 tests | Exact $S^\dagger S=I$, matrix Argand circle, UV EFT scale and K-matrix |
 | [4×4 multichannel S](verify_multichannel_smatrix.py) | 5 tests | Elastic/inelastic unitarity, probability conservation and resonance poles |
+| [Causality & Källén–Lehmann](verify_spectral_causality.py) | 5 tests | Sum rule (`9.24e-33`), Herglotz zero-ghost check, Schwarz & Lee–Wick poles |
 
-The 5.3 Python (83 tests) and Z3 (11 queries) checks passed on Windows Python 3.11. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
+The 5.4 Python (88 tests) and Z3 (11 queries) checks passed on Windows Python 3.11. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
 ## Reading order and open questions
 

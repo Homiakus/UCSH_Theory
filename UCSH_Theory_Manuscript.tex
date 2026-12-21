@@ -1453,6 +1453,21 @@ branching fraction peaking near $u\approx2$ ($P_{g\to c}\approx0.1273$).
 Turning on the massless two-gluon cut shifts both subthreshold poles
 into the physical lower half-plane as narrow resonances at
 $0.860392-0.000619i$ and $0.961759-0.000236i$.
+
+Finally, the analytic Section~20 propagator $R(z)$ obeys the exact
+unsubtracted K\"all\'en--Lehmann representation
+$R(z)=\sum_{j=1}^2 W_j/(z_j-z)+\int_1^\infty\rho_R(s)/(s-z)\,ds$ with
+$W_j\succeq0$, $\rho_R(s)=\pi^{-1}\operatorname{Im}R(s+i0)\succ0$, and
+the canonical sum rule $W_1+W_2+\int_1^\infty\rho_R(s)\,ds=I_2$
+(verified to $9.2\times10^{-33}$ in 30-digit arithmetic). The strict
+Herglotz sign $\operatorname{Im}D(z)<0$ throughout $\operatorname{Im}z>0$
+excludes all complex poles on the physical sheet. By contrast, replacing
+the on-shell gluon width $-i\tfrac{z^2}{4}\rho I_2$ (which breaks
+Schwarz reflection off shell) with the analytic subtracted loop
+$\Sigma_g(z)=-\tfrac{\rho}{4\pi}z^2\ln(-z)$ restores Schwarz reflection
+and keeps the exact on-shell cut, has no negative-real tachyon, yet
+creates two complex-conjugate Lee--Wick poles on the physical sheet at
+$98.9441\pm56.6122i$ and $99.9662\pm56.4867i$ ($|z_{\mathrm{LW}}|\approx114$).
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
