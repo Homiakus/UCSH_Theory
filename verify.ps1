@@ -22,6 +22,7 @@ $scripts = @(
   'verify_uv_completion.py',
   'verify_su3_gauge_mixing.py',
   'verify_sm_gauge_product.py',
+  'verify_sm_rg_running.py',
   'verify_ucsh_z3_proofs.py'
 )
 
