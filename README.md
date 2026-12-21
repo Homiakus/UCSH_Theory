@@ -1,10 +1,19 @@
-# UCSH 5.0 · Coupled discrete modes and a continuum
+# UCSH 5.2 · Gauge-invariant SU(2) channels and continuum S-matrix unitarity
 
 **The minimal SU(2) continuation passes the tree Ward test but fails a necessary forward positivity test under the assumptions in Section 18.** The failure persists on either lip of the continuum cut. Passing regression tests reproduce this obstruction.
 
 [Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/SCATTERING_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
+
+## New in 5.1–5.2
+
+[Section 21 in Russian](docs/GAUGE_MIXING_RU.md) · [SU(2) gauge extension](gauge_mixing.py) · [Eight tests](verify_gauge_mixing.py) · [Unitarity bounds](unitarity_bounds.py) · [Five tests](verify_unitarity_bounds.py)
+
+- **Color-singlet ($I=0$) and quintet ($I=2$) channels** built from $F\cdot F$ and $F\cdot\tilde F$ satisfy all 24 permutations, crossing, Ward identities (max residual `5.46e-15` over 48 random SU(2) events), and a positive rank-2 forward cut $(T-T^\dagger)/i=V^\dagger V\succeq0$.
+- **Color-adjoint ($I=1$) 2-form channel** ($B,\tilde B$) satisfies Ward (`0.000e+00`) and all 24 permutations, and reproduces opposite Minkowski/Krein signs (`±1.592057`) between electric ($d$) and magnetic ($w$) polarizations.
+- **Exact threshold bound for §18 + §20:** $\lim_{u\to1^+}(u-1)\alpha_{\mathrm{crit}}(u)=8(CC^T)_{22}=4.0000$ (numerically `4.0062` at `u=1.0001`). No finite coupling cancels the threshold singularity of §18.
+- **Exact continuum $S$-matrix unitarity:** $S_{\mathrm{cont}}(u)=I_2+\frac{2i}{\sqrt{u-1}}C^TR(u+i0)C$ obeys $S_{\mathrm{cont}}^\dagger S_{\mathrm{cont}}=I_2$ and the matrix Argand circle $\operatorname{Im}a=a^\dagger a$ across $u\in[1.0001,10^4]$; external tree EFT amplitude hits $\|T\|=1$ at $u_*\approx1.5206$, and $K$-matrix dressing restores elastic unitarity uniformly.
 
 ## New in 5.0
 
@@ -171,8 +180,10 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [Four-point scattering](verify_scattering.py) | 7 tests | Contact extraction, Ward identity, permutation and forward limits |
 | [Continuum](verify_continuum.py) | 4 tests | Full fixed-color block, spectral integral, positivity threshold and optical defect |
 | [Mixed response](verify_mixing.py) | 7 tests | Direct discretization, rank, poles, transversality and optical identity |
+| [SU(2) gauge extension](verify_gauge_mixing.py) | 8 tests | $I=0,1,2$ Ward/crossing/permutations, Krein sign, threshold divergence |
+| [Continuum S-matrix](verify_unitarity_bounds.py) | 5 tests | Exact $S^\dagger S=I$, matrix Argand circle, UV EFT scale and K-matrix |
 
-The 5.0 Python and Z3 checks passed. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
+The 5.2 Python (78 tests) and Z3 (11 queries) checks passed on Windows Python 3.11. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
 ## Reading order and open questions
 

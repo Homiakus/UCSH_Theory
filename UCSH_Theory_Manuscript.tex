@@ -1394,6 +1394,53 @@ are no negative real poles. At each crossing $z_j$ with unit
 null vector $v$, the coefficient of $(z_j-z)^{-1}$ in $T$ is
 $J^tvv^tJ/(-v^tD'(z_j)v)$, positive semidefinite by the simple
 eigenvalue expansion. Numerically $z_j$ are about $.860391$ and $.961759$.
+\section{Gauge-invariant SU(2) extension and continuum unitarity}
+We embed the coupled response of Section~20 into a crossing-symmetric
+SU(2) tree amplitude built from the field strength $F_{\mu\nu}^a$ and
+its Hodge dual $\tilde F_{\mu\nu}^a$. In the color-singlet ($I=0$) and
+symmetric traceless quintet ($I=2$) representations the local vertices
+$\mathcal O_1=\tfrac14 F_{\mu\nu}F^{\mu\nu}$ and
+$\mathcal O_2=\tfrac14 F_{\mu\nu}\tilde F^{\mu\nu}$ reproduce the two
+rows of $J$ after dividing by $p\cdot q$. Summing the $s,t,u$ channels
+with $R(z)=[M-zI-CC^t/\sqrt{1-z}]^{-1}$ yields exact Bose symmetry over
+all 24 permutations and Ward residuals below $6\times10^{-15}$ on 48
+seeded configurations. Because crossed channels lie below threshold,
+the full forward absorptive block satisfies $(T-T^\dagger)/i=V^\dagger V\succeq0$
+with rank two.
+
+Combining this positive cut with the minimal block $H_{19}(u)$ of
+Section~19 gives a finite critical mixing weight $\alpha_{\mathrm{crit}}(u)>0$
+at every fixed $u>1$. As $u\to1^+$ with $k=\sqrt{u-1}\to0$, however,
+$H_{19}\sim-k^{-1}ww^t$ whereas $R(u+i0)\sim ik(CC^t)^{-1}$ forces
+$H_{\mathrm{mix}}\sim\tfrac{k}{8}J^t(CC^t)^{-1}J$. By the Schur complement
+in the orthonormal basis $(\hat d,\hat w)$,
+\[
+ \lim_{u\to1^+}(u-1)\,\alpha_{\mathrm{crit}}(u)=8\,(CC^t)_{22}=4.
+\]
+No finite additive coupling $\alpha_{\mathrm{mix}}H_{\mathrm{mix}}$ can
+therefore remove the threshold singularity of the minimal model.
+
+In the color-adjoint ($I=1$) representation the Bose-symmetric vertex
+uses the antisymmetric 2-form
+$B_{\mu\nu}(1,2)=f_{1,\mu\rho}\eta^{\rho\sigma}f_{2,\sigma\nu}-(1\leftrightarrow2)$
+and its dual $\tilde B_{\mu\nu}$. Its Ward residuals vanish to machine
+precision and all 24 permutations agree, but the forward absorptive block
+at $u=1.44$ has opposite eigenvalues $\pm1.592057$ (and two zeros): in
+signature $(+---)$ the symmetric polarization $d$ generates an electric
+2-form ($\langle B,B\rangle<0$) while $w$ generates a magnetic 2-form
+($\langle B,B\rangle>0$), and $\langle\tilde B,\tilde B\rangle=-\langle B,B\rangle$.
+
+Finally, on the continuum cut $u>1$ the exact two-channel $S$-matrix
+\[
+ S_{\mathrm{cont}}(u)=I_2+\frac{2i}{\sqrt{u-1}}\,C^tR(u+i0)C
+\]
+obeys $S_{\mathrm{cont}}^\dagger S_{\mathrm{cont}}=I_2$ identically for
+all finite $u>1$, approaching $-I_2$ at threshold and $+I_2$ in the UV.
+Its partial wave $a=(S_{\mathrm{cont}}-I_2)/(2i)$ lies on the matrix
+Argand circle $\operatorname{Im}a=a^\dagger a$. For external gauge
+bosons the tree amplitude grows linearly in $u$ (reaching $\|T\|=1$ at
+$u_*\approx1.5206$); $K$-matrix dressing with the massless two-body
+phase space $\rho=1/(16\pi)$ restores elastic unitarity uniformly.
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states
