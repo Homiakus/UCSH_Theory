@@ -22,6 +22,9 @@ OPENBLAS_NUM_THREADS=1 python3 verify_uv_completion.py
 OPENBLAS_NUM_THREADS=1 python3 verify_su3_gauge_mixing.py
 OPENBLAS_NUM_THREADS=1 python3 verify_sm_gauge_product.py
 OPENBLAS_NUM_THREADS=1 python3 verify_sm_rg_running.py
+OPENBLAS_NUM_THREADS=1 python3 verify_sm_thresholds.py
+OPENBLAS_NUM_THREADS=1 python3 verify_higgs_stability.py
+OPENBLAS_NUM_THREADS=1 python3 verify_anisotropic_gravity.py
 python3 verify_ucsh_z3_proofs.py
 lean --version
 lean -o "$tmp/UCSHTheoryProofs.olean" UCSHTheoryProofs.lean

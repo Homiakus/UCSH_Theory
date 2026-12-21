@@ -1,10 +1,18 @@
-# UCSH 5.8 · Two-loop Standard Model RG running and unification gap
+# UCSH 6.0 · Split unification, Higgs stability and ghost-free anisotropic gravity
 
 **The minimal SU(2) continuation passes the tree Ward test but fails a necessary forward positivity test under the assumptions in Section 18.** The failure persists on either lip of the continuum cut. Passing regression tests reproduce this obstruction.
 
 [Paper · PDF](UCSH_Theory_Manuscript.pdf) · [LaTeX](UCSH_Theory_Manuscript.tex) · [Расчёт на русском](docs/SCATTERING_RU.md) · [Аудит](docs/AUDIT_RU.md) · [Citation](CITATION.cff)
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
+
+## New in 5.9–6.2 (v6.0.0)
+
+[Russian summary](docs/SM_UNIFICATION_RU.md) · [SM thresholds](sm_thresholds.py) · [Higgs stability](higgs_stability.py) · [Bianchi I & graviton](anisotropic_gravity.py) · [GitHub Actions CI](.github/workflows/verify.yml)
+
+- **Threshold unification (5.9):** anomaly-free $(1,3,0)$ + $(1,2,\pm1/2)$ at $1\,\mathrm{TeV}$ and $(8,1,0)$ at $M_8=1.067\times10^4\,\mathrm{GeV}$ close the 2-loop SM gap to `+0.0032%` at $M_{\mathrm{GUT}}=7.572\times10^{15}\,\mathrm{GeV}$ ($\alpha_{\mathrm{GUT}}^{-1}=35.990$, $\alpha_s$ band `[-0.182%, +0.161%]`).
+- **Higgs vacuum stability (6.1):** minimal SM $\lambda(\mu)$ crosses zero at $\mu_{\mathrm{inst}}=1.498\times10^{11}\,\mathrm{GeV}$; a positive scalar portal stabilizes the vacuum to $M_{\mathrm{Pl}}$ for $\kappa_{\mathrm{portal}}\ge0.1926$.
+- **Anisotropic Bianchi I gravity (6.2):** verifies exact Kasner constraints, the shear-dependent Dirac-square discrepancy $-(3H^2+2\sigma^2)/(16\pi^2)$, and a closed-form Herglotz tensor propagator with canonical massless graviton pole and zero physical-sheet ghosts.
 
 ## New in 5.5–5.8
 
@@ -199,8 +207,11 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [SU(3) color channels](verify_su3_gauge_mixing.py) | 3 tests | Gell-Mann Casimirs/Jacobi, $\mathbf{8}_S$ ($d^{abc}$) positivity, $\mathbf{8}_A$ sign |
 | [SM gauge product](verify_sm_gauge_product.py) | 4 tests | Electroweak rotation, $gg\to\gamma\gamma$ Ward, $6\times6$ cut and SM anomalies |
 | [2-loop SM RGEs](verify_sm_rg_running.py) | 4 tests | Analytic 1-loop check, asymptotic freedom, 1- vs 2-loop unification gap |
+| [SM thresholds](verify_sm_thresholds.py) | 4 tests | Split unification at $7.57\times10^{15}\,\mathrm{GeV}$ and $\alpha_s$ sensitivity |
+| [Higgs stability](verify_higgs_stability.py) | 3 tests | Minimal-SM instability ($1.50\times10^{11}\,\mathrm{GeV}$) and portal threshold |
+| [Bianchi I & graviton](verify_anisotropic_gravity.py) | 3 tests | Kasner shear, Herglotz dispersion match, massless pole and zero ghosts |
 
-The 5.8 Python (103 tests) and Z3 (11 queries) checks passed on Windows Python 3.11 via `verify.ps1`. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
+The 6.0 Python (113 tests) and Z3 (11 queries) checks passed on Windows Python 3.11 via `verify.ps1`. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
 ## Reading order and open questions
 

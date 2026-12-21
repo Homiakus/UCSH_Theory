@@ -1,0 +1,49 @@
+name: Verify UCSH Theory
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-and-z3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt z3-solver
+      - name: Run Python and Z3 verification suites
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          for s in \
+            verify_ucsh_theory.py \
+            verify_curvature.py \
+            verify_dynamic.py \
+            verify_lorentzian.py \
+            verify_form_factors.py \
+            verify_obstruction.py \
+            verify_covariant.py \
+            verify_extension.py \
+            verify_scattering.py \
+            verify_continuum.py \
+            verify_mixing.py \
+            verify_gauge_mixing.py \
+            verify_unitarity_bounds.py \
+            verify_multichannel_smatrix.py \
+            verify_spectral_causality.py \
+            verify_uv_completion.py \
+            verify_su3_gauge_mixing.py \
+            verify_sm_gauge_product.py \
+            verify_sm_rg_running.py \
+            verify_sm_thresholds.py \
+            verify_higgs_stability.py \
+            verify_anisotropic_gravity.py \
+            verify_ucsh_z3_proofs.py; do
+            echo "=== $s ==="
+            python "$s"
+          done

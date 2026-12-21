@@ -23,6 +23,9 @@ $scripts = @(
   'verify_su3_gauge_mixing.py',
   'verify_sm_gauge_product.py',
   'verify_sm_rg_running.py',
+  'verify_sm_thresholds.py',
+  'verify_higgs_stability.py',
+  'verify_anisotropic_gravity.py',
   'verify_ucsh_z3_proofs.py'
 )
 
