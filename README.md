@@ -1,4 +1,4 @@
-# UCSH 5.6 · Ghost-free UV Herglotz completion and SU(3) color channels
+# UCSH 5.7 · Standard Model gauge product and Windows verification runner
 
 **The minimal SU(2) continuation passes the tree Ward test but fails a necessary forward positivity test under the assumptions in Section 18.** The failure persists on either lip of the continuum cut. Passing regression tests reproduce this obstruction.
 
@@ -6,12 +6,13 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
-## New in 5.5–5.6
+## New in 5.5–5.7
 
-[UV completion](uv_completion.py) · [Four tests](verify_uv_completion.py) · [SU(3) color extension](su3_gauge_mixing.py) · [Three tests](verify_su3_gauge_mixing.py)
+[UV completion](uv_completion.py) · [Four tests](verify_uv_completion.py) · [SU(3) color extension](su3_gauge_mixing.py) · [Three tests](verify_su3_gauge_mixing.py) · [SM gauge product](sm_gauge_product.py) · [Four tests](verify_sm_gauge_product.py) · [Windows runner](verify.ps1)
 
 - **Ghost-free Herglotz UV completion (5.5):** replacing the local density $\frac{\rho}{4}s^2$ with $\rho_g(s)=\frac{\rho}{4}s^2/(1+s/L)^2$ yields a closed-form analytic self-energy $\Sigma_g(z)$ that stays strictly Herglotz ($\operatorname{Im}D_{\mathrm{uv}}(z)<-\operatorname{Im}(z)I_2<0$ on $\operatorname{Im}z>0$, $D_{\mathrm{uv}}(z)>0$ for $z\le0$), eliminating both Lee–Wick pole pairs while preserving Schwarz reflection and exact $4\times4$ $S$-matrix unitarity.
 - **SU(3) QCD color extension (5.6):** constructs all 8 Gell-Mann generators, verifies Casimirs ($3$ and $5/3$) and the Jacobi identity. The new symmetric octet $\mathbf{8}_S$ ($d^{abc}$, absent in SU(2)) satisfies Ward (`1.35e-15`), all 24 permutations, and a positive rank-2 cut (`0, 0, 0.159898, 0.690584` at $u=1.44$). The antisymmetric octet $\mathbf{8}_A$ ($f^{abc}$) preserves the opposite electric/magnetic Krein signs (`±1.592057`).
+- **Standard Model gauge product (5.7):** couples $R_{\mathrm{uv}}(z)$ simultaneously to $(G,W,B)$ singlets with exact electroweak rotation $(W^3,B)\to(Z,\gamma)$, positive semidefinite rank-2 $6\times6$ cross-group cut, Ward-invariant cross-channel $gg\to\gamma\gamma$ amplitude, exact perturbative + Witten SU(2) anomaly cancellation, and a native PowerShell runner [verify.ps1](verify.ps1).
 
 ## New in 5.1–5.4
 
@@ -195,8 +196,9 @@ Rebuild the paper separately with **latexmk -pdf -halt-on-error UCSH_Theory_Manu
 | [Causality & Källén–Lehmann](verify_spectral_causality.py) | 5 tests | Sum rule (`9.24e-33`), Herglotz zero-ghost check, Schwarz & Lee–Wick poles |
 | [UV Herglotz completion](verify_uv_completion.py) | 4 tests | Closed-form dispersion integral, zero Lee–Wick poles, $4\times4$ unitarity |
 | [SU(3) color channels](verify_su3_gauge_mixing.py) | 3 tests | Gell-Mann Casimirs/Jacobi, $\mathbf{8}_S$ ($d^{abc}$) positivity, $\mathbf{8}_A$ sign |
+| [SM gauge product](verify_sm_gauge_product.py) | 4 tests | Electroweak rotation, $gg\to\gamma\gamma$ Ward, $6\times6$ cut and SM anomalies |
 
-The 5.6 Python (95 tests) and Z3 (11 queries) checks passed on Windows Python 3.11. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
+The 5.7 Python (99 tests) and Z3 (11 queries) checks passed on Windows Python 3.11 via `verify.ps1`. Both Lean files match the 4.9 run without sorryAx. The 5.0 environment lacked Lean, so the modules were not recompiled. Section 20 has no Lean formalization. The Lean modules do not formalize the unbounded operator domains, heat asymptotics, or gravitational field equations. The paper contains analytic arguments requiring independent review. Numerical tolerances measure regression agreement.
 
 ## Reading order and open questions
 
