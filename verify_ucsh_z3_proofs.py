@@ -141,11 +141,28 @@ SMT = """
 """
 
 
+def _load_z3_lib():
+    found = ctypes.util.find_library("z3")
+    if found:
+        return ct.CDLL(found)
+    try:
+        import os
+        import z3  # bundled z3-solver package on Windows/Linux/macOS
+        z3_dir = os.path.dirname(z3.__file__)
+        for name in ("libz3.dll", "libz3.so", "libz3.dylib"):
+            candidate = os.path.join(z3_dir, "lib", name)
+            if os.path.exists(candidate):
+                return ct.CDLL(candidate)
+    except ImportError:
+        pass
+    return ct.CDLL("libz3.so.4")
+
+
 def solve():
     if shutil.which("z3"):
         return subprocess.run(["z3", "-in"], input=SMT, text=True,
                               capture_output=True, check=True, timeout=60).stdout
-    lib = ct.CDLL(ctypes.util.find_library("z3") or "libz3.so.4")
+    lib = _load_z3_lib()
     ptr = ct.c_void_p
     lib.Z3_mk_config.restype = ptr
     lib.Z3_mk_context.argtypes = [ptr]
