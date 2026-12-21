@@ -1468,6 +1468,37 @@ $\Sigma_g(z)=-\tfrac{\rho}{4\pi}z^2\ln(-z)$ restores Schwarz reflection
 and keeps the exact on-shell cut, has no negative-real tachyon, yet
 creates two complex-conjugate Lee--Wick poles on the physical sheet at
 $98.9441\pm56.6122i$ and $99.9662\pm56.4867i$ ($|z_{\mathrm{LW}}|\approx114$).
+\section{UV-softened Herglotz completion and SU(3) color channels}
+Replacing the local gluon spectral density $\tfrac{\rho}{4}s^2$ of
+Section~21 with the UV-softened positive density
+$\rho_g(s)=\tfrac{\rho}{4}s^2/(1+s/L)^2$ ($L>0$) yields the exact
+once-subtracted closed-form self-energy
+\[
+ \Sigma_g(z)=\frac{\rho L^2}{4\pi}\,z\left[
+  \frac{z}{(z+L)^2}\ln\!\left(\frac{L}{-z}\right)+\frac{1}{z+L}
+ \right],
+\]
+which grows only logarithmically as $|z|\to\infty$ and is regular at
+$z=-L$ with bracket $(2L)^{-1}$. Because $\rho_g(s)\ge0$ and
+$\int_0^\infty\rho_g(s)s^{-2}\,ds<\infty$, $\Sigma_g$ is Herglotz:
+$\operatorname{Im}D_{\mathrm{uv}}(z)<-\operatorname{Im}(z)\,I_2<0$
+everywhere on $\operatorname{Im}z>0$, and $D_{\mathrm{uv}}(z)>0$ for
+all real $z\le0$. This removes both Lee--Wick pole pairs from the
+physical sheet while preserving Schwarz reflection, the exact on-shell
+cut $\operatorname{Im}\Sigma_g(u+i0)=\rho_g(u)$, and exact $2\times2$
+elastic ($0<u<1$) / $4\times4$ symmetric unitary ($u>1$) $S$-matrices.
+
+Extending the gauge-invariant coupling from SU(2) to SU(3) introduces
+the totally symmetric tensor $d^{abc}$ (absent in SU(2)), with Casimirs
+$f^{acd}f^{bcd}=3\delta^{ab}$ and $d^{acd}d^{bcd}=\tfrac53\delta^{ab}$.
+In the new symmetric octet channel $\mathbf{8}_S$ ($d^{abc}$ coupled to
+$F\cdot F$ and $F\cdot\tilde F$), all 24 permutations and Ward
+identities hold (max residual $1.35\times10^{-15}$), and the forward
+absorptive block at $u=1.44$ is positive semidefinite of rank two with
+eigenvalues $0,0,0.159898,0.690584$. In the antisymmetric octet
+$\mathbf{8}_A$ ($f^{abc}$ coupled to $B,\tilde B$), the Minkowski
+electric/magnetic opposite-sign theorem persists with eigenvalues
+$\pm1.592057,0,0$.
 \section{Verification boundary}
 The accompanying Python script evaluates examples and regressions.
 SMT searches concern explicit polynomial constraints. Lean states

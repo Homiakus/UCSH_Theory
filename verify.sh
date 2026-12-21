@@ -18,6 +18,8 @@ OPENBLAS_NUM_THREADS=1 python3 verify_gauge_mixing.py
 OPENBLAS_NUM_THREADS=1 python3 verify_unitarity_bounds.py
 OPENBLAS_NUM_THREADS=1 python3 verify_multichannel_smatrix.py
 OPENBLAS_NUM_THREADS=1 python3 verify_spectral_causality.py
+OPENBLAS_NUM_THREADS=1 python3 verify_uv_completion.py
+OPENBLAS_NUM_THREADS=1 python3 verify_su3_gauge_mixing.py
 python3 verify_ucsh_z3_proofs.py
 lean --version
 lean -o "$tmp/UCSHTheoryProofs.olean" UCSHTheoryProofs.lean
