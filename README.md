@@ -6,6 +6,16 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Information geometry supplement
+
+[Derivations and limits (RU)](docs/INFORMATION_RU.md) · [Finite models](information_geometry.py) · [Tests](verify_information.py) · [Lean scalar identities](UCSHInformation.lean)
+
+The normalized filters measure spectral dimension and its scale derivative.
+A Hellinger graph constructs a positive operator from probability rows.
+All 16 Clifford sign assignments share one positive square, so these data
+alone cannot select 3+1 signature. Run `python verify_information.py`
+and `python information_geometry.py`. The historical counts below exclude this supplement.
+
 ## New in 5.9–6.2 (v6.0.0)
 
 [Russian summary](docs/SM_UNIFICATION_RU.md) · [SM thresholds](sm_thresholds.py) · [Higgs stability](higgs_stability.py) · [Bianchi I & graviton](anisotropic_gravity.py) · [GitHub Actions CI](.github/workflows/verify.yml)

@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_information.py \
             verify_ucsh_theory.py \
             verify_curvature.py \
             verify_dynamic.py \
@@ -47,3 +48,21 @@ jobs:
             echo "=== $s ==="
             python "$s"
           done
+
+  lean-information:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: v4.10.0
+          path: mathlib4
+      - name: Check scalar spectral identities
+        working-directory: mathlib4
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.10.0
+          lake exe cache get Mathlib/Tactic/Ring.lean Mathlib/Data/Real/Basic.lean
+          lake env lean ../UCSHInformation.lean
