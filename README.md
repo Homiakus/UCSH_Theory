@@ -6,6 +6,14 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Variable edge count and an exactly solvable ensemble
+
+[Derivation (RU)](docs/PHASE_RU.md) · [Simulation](phase_geometry.py) · [612 observations](docs/phase.csv) · [Tests](verify_phase.py)
+
+At unit spanning-tree exponent the edge surplus has an exact binomial law.
+The limiting log partition function per vertex is analytic for positive
+activity. No sampled graph sustained a two-octave plateau near dimension four.
+
 ## Dynamic graph topology
 
 [Derivation and results (RU)](docs/TOPOLOGY_RU.md) · [Simulation](topology.py) · [540 snapshots](docs/topology.csv) · [Tests](verify_topology.py)
