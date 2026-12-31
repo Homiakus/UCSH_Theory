@@ -6,6 +6,14 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Ollivier curvature and scale dependence
+
+[Analysis (RU)](docs/RICCI_RU.md) · [Simulation](ricci_geometry.py) · [280 snapshots](docs/ricci.csv) · [Tests](verify_ricci.py)
+
+On degree-six graphs the mean spectral peak after 24 steps rises from
+3.119 to 4.984 as size increases from 48 to 384. The controls show similar
+growth. No snapshot meets the two-octave criterion near dimension four.
+
 ## Variable edge count and an exactly solvable ensemble
 
 [Derivation (RU)](docs/PHASE_RU.md) · [Simulation](phase_geometry.py) · [612 observations](docs/phase.csv) · [Tests](verify_phase.py)
