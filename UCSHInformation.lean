@@ -29,4 +29,31 @@ theorem samePositiveSquare (a b : ℝ) : a^2+b^2 = b^2+a^2 := by
 theorem oppositeSignedSquare (a b : ℝ) : a^2-b^2 = -(b^2-a^2) := by
   ring
 
+section Clock
+variable {V : Type} (a : V → V → ℝ)
+
+theorem exact_iff_triangle (o : V) :
+    (∃ t : V → ℝ, ∀ i j, a i j = t j - t i) ↔
+    (∀ i j, a o i + a i j = a o j) := by
+  constructor
+  · rintro ⟨t, ht⟩ i j
+    rw [ht o i, ht i j, ht o j]
+    ring
+  · intro h
+    refine ⟨a o, ?_⟩
+    intro i j
+    rw [← h i j]
+    ring
+
+theorem clock_offset (t u : V → ℝ)
+    (ht : ∀ i j, a i j = t j - t i)
+    (hu : ∀ i j, a i j = u j - u i) (o i : V) :
+    t i - u i = t o - u o := by
+  have h : t i - t o = u i - u o := (ht o i).symm.trans (hu o i)
+  calc
+    t i - u i = (t i - t o) + t o - u i := by ring
+    _ = t o - u o := by rw [h]; ring
+
+end Clock
+
 end UCSHInformation

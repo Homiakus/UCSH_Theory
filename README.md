@@ -6,6 +6,17 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Conditional reconstruction of a time direction
+
+[Proofs and assumptions (RU)](docs/CAUSALITY_RU.md) · [Example](causal_geometry.py) · [Tests](verify_causal.py)
+
+Run `python causal_geometry.py` and `python verify_causal.py`.
+Log rate ratios admit a scalar potential exactly when triangle circulation
+vanishes. With an affine clock and a negative equal-time slice the signature
+is (1, d−1). The input rank determines d. Detailed balance allows this
+construction even with zero stationary current, so a physical arrow of time
+remains open.
+
 ## Information geometry supplement
 
 [Derivations and limits (RU)](docs/INFORMATION_RU.md) · [Finite models](information_geometry.py) · [Tests](verify_information.py) · [Lean scalar identities](UCSHInformation.lean)
