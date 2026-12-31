@@ -6,6 +6,14 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Multilevel spectral geometry
+
+[Block identities and limitations (RU)](docs/SCALE_RU.md) · [Simulation](scale_geometry.py) · [330 level records](docs/scale.csv) · [Tests](verify_scale.py)
+
+Aligned blocks preserve the normalized lattice operator family in every
+dimension. Coordinate-blind matching finds no common two-octave plateau
+on 24 random graphs, but also narrows the known 2D plateau on a square torus.
+
 ## Ollivier curvature and scale dependence
 
 [Analysis (RU)](docs/RICCI_RU.md) · [Simulation](ricci_geometry.py) · [280 snapshots](docs/ricci.csv) · [Tests](verify_ricci.py)
