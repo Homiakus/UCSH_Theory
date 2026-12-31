@@ -6,6 +6,16 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Stationary currents and spectral dimension
+
+[Derivation and numerical table (RU)](docs/IRREVERSIBLE_RU.md) · [Model](irreversible.py) · [Tests](verify_irreversible.py)
+
+Run `python irreversible.py` and `python verify_irreversible.py`.
+A divergence-free cycle current can vary entropy production while preserving
+the full spectrum of the additive reversibilization. Equal production and
+equal state counts also allow different spectral dimensions. This model
+does not select four dimensions or derive time from a timeless system.
+
 ## Conditional reconstruction of a time direction
 
 [Proofs and assumptions (RU)](docs/CAUSALITY_RU.md) · [Example](causal_geometry.py) · [Tests](verify_causal.py)

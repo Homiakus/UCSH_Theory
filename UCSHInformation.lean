@@ -56,4 +56,20 @@ theorem clock_offset (t u : V → ℝ)
 
 end Clock
 
+-- Symmetric traffic and antisymmetric current on one edge.
+theorem flux_split (w k : ℝ) :
+    ((w+k)+(w-k))/2 = w ∧ (w+k)-(w-k) = 2*k := by
+  constructor <;> ring
+
+-- Any nonzero circulation rules out a single-valued clock on this cycle.
+theorem circulation_obstruction (a b c : ℝ) (h : a+b+c ≠ 0) :
+    ¬ ∃ x y z : ℝ, a = y-x ∧ b = z-y ∧ c = x-z := by
+  rintro ⟨x, y, z, ha, hb, hc⟩
+  apply h
+  rw [ha, hb, hc]
+  ring
+
+theorem reversed_contribution (j a : ℝ) : (-j)*(-a) = j*a := by
+  ring
+
 end UCSHInformation
