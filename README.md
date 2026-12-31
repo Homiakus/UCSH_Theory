@@ -6,6 +6,15 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Adaptive geometry experiment
+
+[Protocol and bound (RU)](docs/ADAPTIVE_RU.md) · [Simulation](adaptive_geometry.py) · [288 snapshots](docs/adaptive.csv) · [Tests](verify_adaptive.py)
+
+Cycle feedback concentrates edge weights. None of the 32 initial graphs
+at either positive gain developed a two-octave plateau near dimension four
+at the sampled steps. The update preserves support and bounds the spectral
+gap below by one ninth of its initial value.
+
 ## Stationary currents and spectral dimension
 
 [Derivation and numerical table (RU)](docs/IRREVERSIBLE_RU.md) · [Model](irreversible.py) · [Tests](verify_irreversible.py)
