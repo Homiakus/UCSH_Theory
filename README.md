@@ -6,6 +6,15 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Quantum correlations and adjacency recovery
+
+[Derivation and limitations (RU)](docs/QUANTUM_RU.md) · [Simulation](quantum_geometry.py) · [175 channel records](docs/quantum.csv) · [Tests](verify_quantum.py)
+
+At phase π all unconditional pair states on the tested tori are maximally
+mixed. Conditioning on Z outcomes of the other qubits recovers the encoded
+edges for all 35 ideal preparations. This tests reconstruction of an input
+graph and leaves the origin of geometry open.
+
 ## Multilevel spectral geometry
 
 [Block identities and limitations (RU)](docs/SCALE_RU.md) · [Simulation](scale_geometry.py) · [330 level records](docs/scale.csv) · [Tests](verify_scale.py)
