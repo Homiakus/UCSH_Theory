@@ -6,6 +6,15 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Variable degree without a component penalty
+
+[Derivation and controls (RU)](docs/LOCAL_LINKS_RU.md) · [Model](local_links.py) · [Checks](verify_links.py)
+
+Incident-edge repulsion favors balanced degrees. At the selected 128-vertex
+setting, 64/64 final samples were connected versus 6/64 uniform controls
+matched on edge count. This is a finite conditional-sampling experiment.
+No four-dimensional plateau was observed. Locality refers to shared endpoints.
+
 ## Quantum cycle exchange
 
 [Analysis and bounds (RU)](docs/EXCHANGE_RU.md) · [Simulation](cycle_exchange.py) · [Tests](verify_exchange.py) · [Static](docs/exchange.csv) · [Ramps](docs/ramp.csv)
