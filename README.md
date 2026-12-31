@@ -6,6 +6,14 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Does a scale-stability penalty select dimension?
+
+[Derivation and controls (RU)](docs/SELECTION_RU.md) · [Simulation](spectral_selection.py) · [Tests](verify_selection.py) · [Main](docs/selection.csv) · [Extended](docs/selection_long.csv)
+
+A relative slope penalty derived from both UCSH filters flattens individual
+curves. Cartesian powers preserve this penalty at matched scales while
+multiplying the dimension. Neither scan produced a common two-octave plateau.
+
 ## Joint locality and connectivity scan
 
 [Finite-size results (RU)](docs/JOINT_RU.md) · [Model](joint_geometry.py) · [720 snapshots](docs/joint.csv) · [Replication](docs/joint_check.csv) · [Tests](verify_joint.py)
