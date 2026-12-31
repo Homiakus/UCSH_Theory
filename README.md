@@ -6,6 +6,15 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Permutation symmetry and individual graph outcomes
+
+[Analysis (RU)](docs/SYMMETRY_RU.md) · [Simulation](quantum_symmetry.py) · [Checks](verify_symmetry.py)
+
+Symmetric unitary evolution keeps edge expectations equal. In a separate
+degree-two projection, 100 of 100 sampled 512-vertex graphs had a 1D
+spectral plateau but only seven were connected. Normalized spectral
+dimension cannot detect duplication of disconnected identical components.
+
 ## Quantum correlations and adjacency recovery
 
 [Derivation and limitations (RU)](docs/QUANTUM_RU.md) · [Simulation](quantum_geometry.py) · [175 channel records](docs/quantum.csv) · [Tests](verify_quantum.py)

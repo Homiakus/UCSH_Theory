@@ -86,4 +86,22 @@ theorem slide_reverse (x y r : ℝ) (hr : r^2 = 3*r-1) :
     _ = ((r-1)*(x+y)+y)^2 + (r^2-(3*r-1))*y^2 := by ring
     _ = _ := by rw [hr]; ring
 
+-- Abstract discrete evolution. Apply separately to each symmetry.
+def evolveSym {X : Type} (step : X → X) (x : X) : Nat → X
+  | 0 => x
+  | Nat.succ k => step (evolveSym step x k)
+
+theorem invariant_evolution {X : Type} (step perm : X → X) (x : X)
+    (comm : ∀ y, perm (step y) = step (perm y)) (fixed : perm x = x)
+    (n : Nat) : perm (evolveSym step x n) = evolveSym step x n := by
+  induction n with
+  | zero => exact fixed
+  | succ k ih =>
+    change perm (step (evolveSym step x k)) = step (evolveSym step x k)
+    rw [comm, ih]
+
+-- Copies multiply both heat trace and derivative by the same factor.
+theorem copy_heat_ratio_cross (copies heat deriv : ℝ) :
+    (copies * deriv) * heat = deriv * (copies * heat) := by ring
+
 end UCSHInformation
