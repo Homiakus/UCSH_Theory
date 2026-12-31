@@ -6,6 +6,14 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Joint locality and connectivity scan
+
+[Finite-size results (RU)](docs/JOINT_RU.md) · [Model](joint_geometry.py) · [720 snapshots](docs/joint.csv) · [Replication](docs/joint_check.csv) · [Tests](verify_joint.py)
+
+A global component penalty reconnected all 15 fragmented starts at β=9,
+γ=27 after 300 sweeps. A candidate free-center plateau across three sizes
+failed when 256 vertices were included. No 4D plateau was observed.
+
 ## Information locality and fragmentation
 
 [Derivations and limits (RU)](docs/LOCALITY_RU.md) · [Model](information_locality.py) · [Tests](verify_locality.py) · [Short](docs/locality.csv) · [Long](docs/locality_long.csv)
