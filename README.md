@@ -6,6 +6,15 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Information locality and fragmentation
+
+[Derivations and limits (RU)](docs/LOCALITY_RU.md) · [Model](information_locality.py) · [Tests](verify_locality.py) · [Short](docs/locality.csv) · [Long](docs/locality_long.csv)
+
+Penalizing distinguishable neighborhoods reduced volume and mean quantum
+walk radius in all 18 paired high-penalty runs after 30 sweeps. By sweep
+300 only four remained connected. On regular graphs the cost lower bound
+is attained precisely by unions of equal cliques when divisibility permits.
+
 ## Variable degree without a component penalty
 
 [Derivation and controls (RU)](docs/LOCAL_LINKS_RU.md) · [Model](local_links.py) · [Checks](verify_links.py)
