@@ -6,6 +6,15 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Quantum cycle exchange
+
+[Analysis and bounds (RU)](docs/EXCHANGE_RU.md) · [Simulation](cycle_exchange.py) · [Tests](verify_exchange.py) · [Static](docs/exchange.csv) · [Ramps](docs/ramp.csv)
+
+In the degree-two sector a global fragmentation penalty protects connectivity
+but the full excitation gap vanishes with size under the chosen normalization.
+At 36 vertices a quadratic ramp reaches 86.4% connectivity from the uniform
+state. The degree constraint and component penalty are model inputs.
+
 ## Permutation symmetry and individual graph outcomes
 
 [Analysis (RU)](docs/SYMMETRY_RU.md) · [Simulation](quantum_symmetry.py) · [Checks](verify_symmetry.py)
