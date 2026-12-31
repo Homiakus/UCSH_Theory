@@ -6,6 +6,14 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Dynamic graph topology
+
+[Derivation and results (RU)](docs/TOPOLOGY_RU.md) · [Simulation](topology.py) · [540 snapshots](docs/topology.csv) · [Tests](verify_topology.py)
+
+Local edge replacements preserve connectivity while allowing bridges to move.
+Across 54 starting graphs, random and current-biased updates increased median
+transitivity. Neither produced a two-octave plateau near spectral dimension four.
+
 ## Adaptive geometry experiment
 
 [Protocol and bound (RU)](docs/ADAPTIVE_RU.md) · [Simulation](adaptive_geometry.py) · [288 snapshots](docs/adaptive.csv) · [Tests](verify_adaptive.py)

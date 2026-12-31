@@ -72,4 +72,18 @@ theorem circulation_obstruction (a b c : ℝ) (h : a+b+c ≠ 0) :
 theorem reversed_contribution (j a : ℝ) : (-j)*(-a) = j*a := by
   ring
 
+-- Edge slide: old differences x,y become x+y,y.
+-- Sum-of-squares certificates for the two local eigenvalue bounds.
+theorem slide_upper (x y r : ℝ) (hr : r^2 = 3*r-1) :
+    (r-1)*(r*(x^2+y^2)-((x+y)^2+y^2)) = ((r-1)*x-y)^2 := by
+  calc
+    _ = ((r-1)*x-y)^2 + (r^2-(3*r-1))*y^2 := by ring
+    _ = _ := by rw [hr]; ring
+
+theorem slide_reverse (x y r : ℝ) (hr : r^2 = 3*r-1) :
+    (r-1)*(r*((x+y)^2+y^2)-(x^2+y^2)) = ((r-1)*(x+y)+y)^2 := by
+  calc
+    _ = ((r-1)*(x+y)+y)^2 + (r^2-(3*r-1))*y^2 := by ring
+    _ = _ := by rw [hr]; ring
+
 end UCSHInformation
