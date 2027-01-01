@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Independent annular pulses
+
+No separated Hopf pair was resolved across 96 initial conditions. Boundary checks blocked 1022 of 2400 sampled frames. A reflection argument excludes a nonzero half-charge for 24 symmetric inputs under smooth-lift assumptions.
+
+[Analysis (RU)](docs/pulse_RU.md) · [Time map](docs/pulse_map.svg) · [All runs](docs/pulse_results.csv)
+
 ## Opposite Hopf charges and information in the velocity field
 
 A prepared (+1, −1) pair disappears and returns under time reversal. Rotating only the initial reverse velocity leaves the field and every site's kinetic energy unchanged. At t = 16 the pair is detected at 22.5° and absent at 45° on both tested time steps. Independent nucleation remains open.
