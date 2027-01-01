@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Vortex rings and knot diagnostics
+
+Prepared rings propagate without applied forces. Opposite orientations reverse the motion. Head-on collisions remove resolved loops, and a prepared trefoil splits in finite time.
+
+[Analysis (RU)](docs/rings_RU.md) · [Trajectories](docs/rings.svg) · [Collisions](docs/ring_collision.csv) · [Knot diagnostics](docs/ring_knot.csv)
+
 ## Moving acoustic cones and periodic vortex lines
 
 On the staggered branch a uniform supercritical flow advects both long-wave branches, while shorter waves can travel upstream. Four prepared vortex lines persist in finite 3D perturbation runs. No horizon is demonstrated.
