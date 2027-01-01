@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_hopf.py \
             verify_rings.py \
             verify_flow.py \
             verify_acoustic.py \

@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Two-component textures and Hopf charge
+
+Prepared textures have integer degree. The degree changes through an interpolation zero as the core becomes under-resolved. Larger textures persist longer in these runs, with no established stable Hopfion or quantized energy spectrum.
+
+[Analysis (RU)](docs/hopf_RU.md) · [Charge diagnostics](docs/hopf.svg) · [Dynamics](docs/hopf_dynamic.csv) · [Spatial refinement](docs/hopf_scale.csv)
+
 ## Vortex rings and knot diagnostics
 
 Prepared rings propagate without applied forces. Opposite orientations reverse the motion. Head-on collisions remove resolved loops, and a prepared trefoil splits in finite time.
