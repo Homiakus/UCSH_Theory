@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Pairwise distinguishability and charge sectors 1–8
+
+Six pairwise fidelities on each square reconstruct the chosen static energy. Its quartic penalty still requires an independent assumption. Axial relaxation gives charge-dependent energies and translation tensors. Random-velocity runs retain zero net degree.
+
+[Derivation (RU)](docs/charge_RU.md) · [Energy and inertia](docs/charges.svg) · [Checks](docs/charge_checks.csv) · [Noise](docs/charge_quench.csv)
+
 ## Faddeev–Skyrme extension
 
 Relaxed candidates in charge sectors 1 and 2 have finite sizes on three grids. Smooth-lift degree persists in finite wave tests. The quartic term and constrained dynamics are added assumptions. Direct pair relaxation remains inconclusive.
