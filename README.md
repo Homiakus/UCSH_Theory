@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Acoustic geometry and its domain of validity
+
+An effective metric governs long waves on the staggered background. A static positive current-free envelope must be uniform. Supported lenses refract rays, while a self-consistent sign-changing wall transmits the tested waves despite a formal zero in sound speed.
+
+[Derivation (RU)](docs/acoustic_RU.md) · [Rays](docs/acoustic_rays.csv) · [Clocks](docs/acoustic_clocks.csv) · [Wall transmission](docs/wall_scattering.csv)
+
 ## Collective waves and long-range response
 
 The staggered DNLS background supports acoustic waves but its linear static density response is screened. A separate local scalar-field extension gives an inverse-square tail with profile-dependent acceleration.
