@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Phase-dependent interaction of two 3D modes
+
+In-phase packets attract and opposite phases repel in the tested range. The force decays much faster than an inverse square. The computed two-peak stationary profiles admit a direction of decreasing energy at fixed norm.
+
+[Methods and limits (RU)](docs/pair_force_RU.md) · [Potential](docs/pair_force.csv) · [Dynamics](docs/pair_trace.csv) · [Stationary candidates](docs/pair_stationary.csv)
+
 ## Force response, constrained stability and noise
 
 The initial force response agrees with the energy curvature up to a boundary correction. Finite-time mass estimates drift. The stationary profile has positive numerical constrained Hessian minima on two grids. Noise concentrates only in the unstable background tested here.
