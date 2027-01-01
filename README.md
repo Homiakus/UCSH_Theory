@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Opposite Hopf charges and information in the velocity field
+
+A prepared (+1, −1) pair disappears and returns under time reversal. Rotating only the initial reverse velocity leaves the field and every site's kinetic energy unchanged. At t = 16 the pair is detected at 22.5° and absent at 45° on both tested time steps. Independent nucleation remains open.
+
+[Experiment (RU)](docs/pair_cycle_RU.md) · [Plot](docs/pair_cycle.svg) · [Trajectories](docs/pair_cycle.csv) · [Velocity rotations](docs/pair_phase.csv) · [Energy controls](docs/pair_creation.csv)
+
 ## Pairwise distinguishability and charge sectors 1–8
 
 Six pairwise fidelities on each square reconstruct the chosen static energy. Its quartic penalty still requires an independent assumption. Axial relaxation gives charge-dependent energies and translation tensors. Random-velocity runs retain zero net degree.
