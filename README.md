@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Spatial refinement of unresolved Hopf frames
+
+Of 306 selected frames, 264 remain unresolved on 48³ with a one-cell collar. Restoring the original physical collar leaves 279 unresolved. Four frames retain three separate zero-degree groups. No opposite-charge pair was confirmed.
+
+[Analysis (RU)](docs/spacing_RU.md) · [Matched frames](docs/spacing.svg) · [Finest grid](docs/spacing_48.csv) · [Time controls](docs/spacing_time.csv)
+
 ## Adaptive Hopf pair detection and asymmetric waves
 
 A geometric test excludes the south pole in 716 of 1022 previously blocked frames under normalized spin interpolation. The remaining 306 are unresolved. In 42 asymmetric packet configurations, reversing the velocity changes the central response at fixed energy. No separated pair was detected at either time step.

@@ -7,8 +7,9 @@ from hopf_pair import local, motion, charge
 from skyrme import functional
 
 
-def pulse(n,energy,radius,width,k,tilt,node,wind=1):
+def pulse(n,energy,radius,width,k,tilt,node,wind=1,h=1.):
     x,y,z = np.ogrid[tuple(slice(.5-n/2,n/2) for _ in range(3))]
+    x,y,z = h*x,h*y,h*z
     rho = np.hypot(y,z)
     field = np.zeros((2,n,n,n),complex)
     v = np.zeros_like(field)
@@ -19,10 +20,10 @@ def pulse(n,energy,radius,width,k,tilt,node,wind=1):
     amplitude = phase*np.exp(1j*k*rho)*env*(1-node*(x/width)**2)
     v[1] = amplitude*field[0]
     v[0] = -amplitude*field[1].conj()
-    e = sum(functional(field,grad=False)[:2])
+    e = sum(functional(field,h=h,grad=False)[:2])
     if e>=energy:
         raise ValueError('energy below static cost')
-    v *= np.sqrt((energy-e)/(2*np.sum(abs(v)**2)))
+    v *= np.sqrt((energy-e)/(2*h**3*np.sum(abs(v)**2)))
     return field,v
 
 

@@ -52,9 +52,9 @@ def expand(mask,r):
     return maximum_filter(mask,2*r+1,mode='wrap')
 
 
-def clusters(core):
-    # Merge touching one-cell collars, including diagonal and periodic contacts.
-    mask = expand(core,1)
+def clusters(core,collar=1):
+    # Merge touching collars, including diagonal and periodic contacts.
+    mask = expand(core,collar)
     tags,count = label(np.pad(mask,1,mode='wrap'),np.ones((3,3,3)))
     inner = tags[1:-1,1:-1,1:-1]
     parent = list(range(count+1))
@@ -79,11 +79,11 @@ def capped(u,region):
     return charge(v)[0]
 
 
-def detect(u):
+def detect(u,collar=1):
     core = abs(u[1])**2>=.5
     if not core.any():
         return 'N',0
-    groups = clusters(core)
+    groups = clusters(core,collar)
     n = len(groups)
     if misses_south(u):
         return 'S',n
@@ -91,7 +91,7 @@ def detect(u):
         return 'B',n
     values = []
     for g in groups:
-        q = [capped(u,expand(g,r)) for r in (1,2)]
+        q = [capped(u,expand(g,r)) for r in (collar,2*collar)]
         if q[0] is None or q[0]!=q[1]:
             return '?',n
         values.append(q[0])
