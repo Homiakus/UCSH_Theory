@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Saturable 3D packet transport
+
+A prepared localized mode travels 43.15 sites over 288 time units in a saturable DNLS extension. Outgoing density profiles depend on collision phase. Finite-time transport does not establish spectral stability or a relativistic mass law.
+
+[Methods and limits (RU)](docs/saturable_RU.md) · [Solver](saturable.py) · [Transport](docs/saturable.csv) · [Controls](docs/saturation_controls.csv) · [Collisions](docs/collision_fit.csv)
+
 ## Phase response and transport in 3D
 
 The frozen-profile energy gives a curvature mass. With phase gradient as momentum, the axial dispersion disagrees with a matched relativistic law at sixth order. A prepared packet moves but spreads in the longer run.

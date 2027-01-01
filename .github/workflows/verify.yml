@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_saturable.py \
             verify_mobility.py \
             verify_tracks.py \
             verify_trapping.py \
