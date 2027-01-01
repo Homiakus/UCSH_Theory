@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Faddeev–Skyrme extension
+
+Relaxed candidates in charge sectors 1 and 2 have finite sizes on three grids. Smooth-lift degree persists in finite wave tests. The quartic term and constrained dynamics are added assumptions. Direct pair relaxation remains inconclusive.
+
+[Analysis (RU)](docs/skyrme_RU.md) · [Scale and charge](docs/skyrme.svg) · [Energy](docs/skyrme_static.csv) · [Perturbations](docs/skyrme_refine.csv)
+
 ## Two-component textures and Hopf charge
 
 Prepared textures have integer degree. The degree changes through an interpolation zero as the core becomes under-resolved. Larger textures persist longer in these runs, with no established stable Hopfion or quantized energy spectrum.

@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_skyrme.py \
             verify_hopf.py \
             verify_rings.py \
             verify_flow.py \
