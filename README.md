@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Self-trapping without external wells
+
+A focusing DNLS extension separates pinning of an initial pulse from instability of a uniform background. The nonlinear feedback is an additional assumption. Transient peaks do not establish particle formation.
+
+[Derivation (RU)](docs/trapping_RU.md) · [66 runs](docs/trapping.csv) · [Tests](verify_trapping.py)
+
 ## Bound modes and dimension
 
 [Derivations and limits (RU)](docs/MODES_RU.md) · [Model](lattice_modes.py) · [Tests](verify_modes.py) · [Single well](docs/modes.csv) · [Multiple wells](docs/mode_memory.csv)

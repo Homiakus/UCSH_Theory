@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_trapping.py \
             verify_modes.py \
             verify_selection.py \
             verify_joint.py \
