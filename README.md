@@ -6,6 +6,8 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+[UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
+
 ## Spatial refinement of unresolved Hopf frames
 
 Of 306 selected frames, 264 remain unresolved on 48³ with a one-cell collar. Restoring the original physical collar leaves 279 unresolved. Four frames retain three separate zero-degree groups. No opposite-charge pair was confirmed.
