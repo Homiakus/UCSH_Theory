@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Moving acoustic cones and periodic vortex lines
+
+On the staggered branch a uniform supercritical flow advects both long-wave branches, while shorter waves can travel upstream. Four prepared vortex lines persist in finite 3D perturbation runs. No horizon is demonstrated.
+
+[Derivation (RU)](docs/flow_RU.md) · [Flow modes](docs/moving_sound.csv) · [Vortex dynamics](docs/vortex_3d.csv)
+
 ## Acoustic geometry and its domain of validity
 
 An effective metric governs long waves on the staggered background. A static positive current-free envelope must be uniform. Supported lenses refract rays, while a self-consistent sign-changing wall transmits the tested waves despite a formal zero in sound speed.
