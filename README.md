@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Adaptive Hopf pair detection and asymmetric waves
+
+A geometric test excludes the south pole in 716 of 1022 previously blocked frames under normalized spin interpolation. The remaining 306 are unresolved. In 42 asymmetric packet configurations, reversing the velocity changes the central response at fixed energy. No separated pair was detected at either time step.
+
+[Analysis (RU)](docs/adaptive_pair_RU.md) · [Rechecked frames](docs/pulse_recheck.csv) · [Wave impacts](docs/wave_impact.csv)
+
 ## Independent annular pulses
 
 No separated Hopf pair was resolved across 96 initial conditions. Boundary checks blocked 1022 of 2400 sampled frames. A reflection argument excludes a nonzero half-charge for 24 symmetric inputs under smooth-lift assumptions.
