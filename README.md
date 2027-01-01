@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Force response, constrained stability and noise
+
+The initial force response agrees with the energy curvature up to a boundary correction. Finite-time mass estimates drift. The stationary profile has positive numerical constrained Hessian minima on two grids. Noise concentrates only in the unstable background tested here.
+
+[Derivation (RU)](docs/inertia_RU.md) · [Force](docs/inertia.csv) · [Spectrum](docs/stability.csv) · [Noise](docs/saturation_noise.csv)
+
 ## Saturable 3D packet transport
 
 A prepared localized mode travels 43.15 sites over 288 time units in a saturable DNLS extension. Outgoing density profiles depend on collision phase. Finite-time transport does not establish spectral stability or a relativistic mass law.
