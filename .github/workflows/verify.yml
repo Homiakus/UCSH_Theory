@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_collective.py \
             verify_pair_force.py \
             verify_inertia.py \
             verify_saturable.py \
