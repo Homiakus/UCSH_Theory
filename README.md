@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Phase response and transport in 3D
+
+The frozen-profile energy gives a curvature mass. With phase gradient as momentum, the axial dispersion disagrees with a matched relativistic law at sixth order. A prepared packet moves but spreads in the longer run.
+
+[Derivation (RU)](docs/mobility_RU.md) · [Parameter scan](docs/mobility.csv) · [Longer runs](docs/mobility_horizon.csv)
+
 ## Peak residence and packet collisions
 
 Long residence above a density threshold occurs in 3D. A phase gradient gives no reproducible evidence of transfer. Separately, prepared 1D packets recover their outgoing profiles with a one-site advance over isolated controls.
