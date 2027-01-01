@@ -6,6 +6,12 @@
 
 UCSH is a mathematical physics research project. The main example uses a normalized semifinite trace and the smooth filter $f(u)=(1-u/2)e^{-u}$. The paper separates the operator construction from conjectures about gravity and particle physics.
 
+## Peak residence and packet collisions
+
+Long residence above a density threshold occurs in 3D. A phase gradient gives no reproducible evidence of transfer. Separately, prepared 1D packets recover their outgoing profiles with a one-site advance over isolated controls.
+
+[Methods and limits (RU)](docs/tracks_RU.md) · [Residence](docs/residence.csv) · [Phase gradients](docs/kicks.csv) · [Scattering](docs/scattering.csv)
+
 ## Self-trapping without external wells
 
 A focusing DNLS extension separates pinning of an initial pulse from instability of a uniform background. The nonlinear feedback is an additional assumption. Transient peaks do not establish particle formation.
