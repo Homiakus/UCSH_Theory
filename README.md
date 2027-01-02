@@ -8,6 +8,12 @@ UCSH is a mathematical physics research project. The main example uses a normali
 
 [UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
 
+## Momentum and energy of the moving profile
+
+On the native 32³ lattice the strongest kick leaves 94.35% of the added energy in translation on average. Using this component brings the energy and sixth-order momentum estimates of inertia within 0.06% across six kicks. Spatial stencil dependence exceeds that discrepancy. Continuum convergence and radiated energy remain open.
+
+[Разбор на русском](docs/momentum_RU.md) · [Trajectories](docs/momentum.csv) · [Analysis](momentum_fit.py)
+
 ## Charge-one transport at fixed lattice spacing
 
 A directed initial velocity moves the lower branch while measured charge stays +1. Two small kicks give 2K/v² near 178 in the original box. With matched tapered initial data, measured speed depends on the box size. A volume-independent mass remains open.
