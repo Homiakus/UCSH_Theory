@@ -8,6 +8,12 @@ UCSH is a mathematical physics research project. The main example uses a normali
 
 [UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
 
+## Charge-one transport at fixed lattice spacing
+
+A directed initial velocity moves the lower branch while measured charge stays +1. Two small kicks give 2K/v² near 178 in the original box. With matched tapered initial data, measured speed depends on the box size. A volume-independent mass remains open.
+
+[Analysis (RU)](docs/branch_transport_RU.md) · [Plot](docs/branch_transport.svg) · [Matched volumes](docs/branch_transport.csv) · [Original profile](docs/branch_native.csv) · [Fits](docs/transport_fit.csv)
+
 ## Lower-energy branch and finite-time localization
 
 After further relaxation all six profiles show positive estimated internal curvature with approximate translations removed. The soft translation on 40³ remains unresolved. At p = 0.9 and 1, a 5% kinetic kick retains measured charge +1 and localized energy through t = 96 on 32³.

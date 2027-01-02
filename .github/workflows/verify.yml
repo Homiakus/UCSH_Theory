@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_transport.py \
             verify_branch.py \
             verify_shape_modes.py \
             verify_shape_law.py \
