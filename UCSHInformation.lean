@@ -104,4 +104,23 @@ theorem invariant_evolution {X : Type} (step perm : X → X) (x : X)
 theorem copy_heat_ratio_cross (copies heat deriv : ℝ) :
     (copies * deriv) * heat = deriv * (copies * heat) := by ring
 
+-- Scalar pieces of the energy selection argument. The affine laws are
+-- hypotheses. This does not formalize integration or the continuum limit.
+theorem affine_mode_cost (f : ℝ → ℝ → ℝ) (x y : ℝ)
+    (hx : f x 0 = x) (hy : f 0 1 = 1)
+    (h : f x y = (1-y)*f x 0 + y*f x 1)
+    (g : f x 1 = (1-x)*f 0 1 + x*f 1 1) :
+    f x y = x+y+(f 1 1-2)*x*y := by
+  rw [h, g, hx, hy]
+  ring
+
+theorem gram_trace_bound (a b : ℝ) :
+    (a+b)^2 - 4*(a*b) = (a-b)^2 := by ring
+
+theorem pressure_factor (p x : ℝ) :
+    3*(1+x)-4*((1+x)+(p-1)*x) = (3-4*p)*x-1 := by ring
+
+theorem dilation_gap (a r s : ℝ) :
+    a*r^2+a*s^2-2*a*r*s = a*(r-s)^2 := by ring
+
 end UCSHInformation

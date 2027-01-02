@@ -8,6 +8,12 @@ UCSH is a mathematical physics research project. The main example uses a normali
 
 [UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
 
+## Information, energy selection and size
+
+For a family of continuum costs with the same weak-gradient expansion through fourth order, a finite fixed-shape minimum exists exactly for p > 3/4 under the stated assumptions. At p = 1, eight lattice checks of square-root scaling give radius deviations below 2.24%. The coefficient remains an input.
+
+[Derivation (RU)](docs/energy_law_RU.md) · [Plot](docs/energy_law.svg) · [Dilation scan](docs/energy_law.csv) · [Relaxations](docs/energy_scaling.csv)
+
 ## Spatial refinement of unresolved Hopf frames
 
 Of 306 selected frames, 264 remain unresolved on 48³ with a one-cell collar. Restoring the original physical collar leaves 279 unresolved. Four frames retain three separate zero-degree groups. No opposite-charge pair was confirmed.

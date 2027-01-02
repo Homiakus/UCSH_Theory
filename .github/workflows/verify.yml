@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_energy_law.py \
             verify_spacing.py \
             verify_adaptive_pair.py \
             verify_pair_pulse.py \
