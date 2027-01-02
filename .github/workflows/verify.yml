@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_shape_modes.py \
             verify_shape_law.py \
             verify_energy_law.py \
             verify_spacing.py \

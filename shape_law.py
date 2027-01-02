@@ -44,10 +44,10 @@ def functional(z,p,h,k=4.):
     return (e2,ep,low,max(abs(f).max() for f in flux)),project(z,g)
 
 
-def solve(args):
+def solve(args,return_field=False,start=None):
     n,length,p,noise = args
     h = length/n
-    z = initial(n,.42*n,1)
+    z = initial(n,.42*n,1) if start is None else start
     if noise:
         rng = np.random.default_rng(42)
         z = unit(z+noise*(rng.normal(size=z.shape)+1j*rng.normal(size=z.shape)))
@@ -70,6 +70,8 @@ def solve(args):
         grad = abs(g).max()
         if grad<1e-4:
             break
+    if return_field:
+        return z
     q,err = charge(z)
     return (*args,h,q0,q,err,steps,grad,a,b,a+b,radius(z,h),low,flux)
 

@@ -8,6 +8,12 @@ UCSH is a mathematical physics research project. The main example uses a normali
 
 [UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
 
+## Second variation of symmetric charge-one profiles
+
+All ten tested periodic configurations at p = 0.9 and 1 have a negative curvature direction. Both signs lower the energy while retaining measured charge +1. The effect weakens as the box grows. Stability in infinite volume and on the lower-energy branches remains open.
+
+[Analysis (RU)](docs/shape_modes_RU.md) · [Plot](docs/shape_modes.svg) · [Curvatures](docs/shape_modes.csv) · [Branches](docs/shape_branches.csv)
+
 ## Free shapes and the concentration threshold
 
 For smooth fields constant outside a bounded set in three dimensions, a nonzero Hopf charge prevents bounded-energy concentration of a fixed fraction of the curvature measure into vanishing volume for p > 3/4. Existence of a stable minimizer remains open. Free lattice relaxation gives consistent radii at p = 0.9 on three grids, with unresolved behavior near the threshold.
