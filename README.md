@@ -8,6 +8,12 @@ UCSH is a mathematical physics research project. The main example uses a normali
 
 [UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
 
+## Vacuum waves and inertia at fixed volume
+
+The charge-one kick data fail a common-speed relativistic dispersion test. On the 40³ grid the weak-kick ratio (E² − E₀²)/P² is 3.1415 while the squared long-wave speed is 1. These are finite-time kick trajectories. A proposed temporal curvature contribution has only been estimated on static fields.
+
+[Проверка и вывод формул](docs/dispersion_RU.md) · [Analysis](dispersion_fit.py)
+
 ## Momentum and energy of the moving profile
 
 On the native 32³ lattice the strongest kick leaves 94.35% of the added energy in translation on average. Using this component brings the energy and sixth-order momentum estimates of inertia within 0.06% across six kicks. Spatial stencil dependence exceeds that discrepancy. Continuum convergence and radiated energy remain open.

@@ -21,6 +21,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for s in \
+            verify_dispersion.py \
             verify_momentum.py \
             verify_transport.py \
             verify_branch.py \
