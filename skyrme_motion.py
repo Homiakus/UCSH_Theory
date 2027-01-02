@@ -16,8 +16,8 @@ def kick(z,fraction,seed,h=1.):
     return v*np.sqrt(fraction*e/(2*h**3*(abs(v)**2).sum()))
 
 
-def motion(z,v,dt,duration,h=1.):
-    stats,g = functional(z,h=h)
+def motion(z,v,dt,duration,h=1.,force=functional):
+    stats,g = force(z,h=h)
     for i in range(round(duration/dt)+1):
         yield dt*i,z,v,stats
         u = v-dt*g/(8*h**3)
@@ -25,7 +25,7 @@ def motion(z,v,dt,duration,h=1.):
         c = np.cos(w*dt)
         s = dt*np.sinc(w*dt/np.pi)
         z,v = c*z+s*u,c*u-w*w*s*z
-        stats,g = functional(z,h=h)
+        stats,g = force(z,h=h)
         v -= dt*g/(8*h**3)
 
 

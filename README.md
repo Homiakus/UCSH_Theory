@@ -8,6 +8,12 @@ UCSH is a mathematical physics research project. The main example uses a normali
 
 [UCSH простыми словами · Что удалось установить и какие вопросы открыты](docs/UCSH_RESULTS_RU.md)
 
+## Lower-energy branch and finite-time localization
+
+After further relaxation all six profiles show positive estimated internal curvature with approximate translations removed. The soft translation on 40³ remains unresolved. At p = 0.9 and 1, a 5% kinetic kick retains measured charge +1 and localized energy through t = 96 on 32³.
+
+[Analysis (RU)](docs/branch_stability_RU.md) · [Dynamics](docs/branch_motion.svg) · [Curvatures](docs/branch_stability.csv) · [Internal modes](docs/branch_internal.csv) · [Long runs](docs/branch_long.csv)
+
 ## Second variation of symmetric charge-one profiles
 
 All ten tested periodic configurations at p = 0.9 and 1 have a negative curvature direction. Both signs lower the energy while retaining measured charge +1. The effect weakens as the box grows. Stability in infinite volume and on the lower-energy branches remains open.
